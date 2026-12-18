@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Grau</string>
-    <string name="title_activity_main">Grau</string>
+    <string name="app_name">Tatame</string>
+    <string name="title_activity_main">Tatame</string>
     <string name="package_name">app.grau.diario</string>
     <string name="custom_url_scheme">app.grau.diario</string>
 </resources>

@@ -1,4 +1,4 @@
-# Grau para Android
+# Tatame para Android
 
 O app é o `index.html` da raiz, empacotado com o Capacitor. No Android, a fala é
 transcrita pelo reconhecedor de voz do próprio celular (plugin
