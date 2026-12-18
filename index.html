@@ -1104,7 +1104,8 @@ async function load(){
   S.perfil=p.data||blankPerfil(uid);
   S.treinos=t.data.map(r=>({...r, techs:(r.tatame_observacoes||[]).map(o=>o.tatame_tecnicas?.nome).filter(Boolean)}));
   let tecs=k.data;
-  if(!tecs.length&&S.isNew){ // só na primeira entrada: quem apaga tudo continua com o mapa vazio
+  const semSemente=localStorage.getItem("tatame.semSemente."+uid)==="1";
+  if(!tecs.length&&S.isNew&&!semSemente){ // só na primeira entrada; quem apagou os dados recomeça com o mapa vazio
     const r=await sb.from("tatame_tecnicas").insert(SEED.map(([nome,tipo,de_posicao,status])=>({user_id:uid,nome,tipo,de_posicao,status}))).select("*, tatame_observacoes(trecho)");
     if(!r.error) tecs=r.data;
   }
@@ -1195,6 +1196,7 @@ async function wipeData(f){
     for(const tb of ["tatame_observacoes","tatame_treinos","tatame_tecnicas","tatame_perfil"]){
       const {error}=await sb.from(tb).delete().eq("user_id",uid); if(error) throw error;
     }
+    localStorage.setItem("tatame.semSemente."+uid,"1"); // não recria as técnicas de exemplo depois de apagar tudo
     await load();
   }catch(err){ S.busy=false; toast(f,errMsg(err),true); return; }
   S.busy=false; resetFrames(); if(S.isNew) frames[0].screen="onboarding"; theme(); renderAll(); toast(frames[0],"Seus dados foram apagados.");
@@ -1441,12 +1443,13 @@ async function structure(f,text){
   text=String(text||"").trim();
   if(!text){ f.reg.typing=!SR||f.reg.typing; toast(f,"Não captei nada. Grave de novo ou escreva o relato.",true); return; }
   f.reg.busy=true; f.keepScroll=true; render(f);
-  let res=null, ai="claude";
+  let res=null, ai="claude", aiErr="";
   if(!S.demo){
     try{
       const {data,error}=await sb.functions.invoke("tatame-estruturar",{body:{texto:text,tecnicas:S.tecnicas.map(x=>x.nome),tipo:S.draft.type}});
-      if(error) throw error; if(data&&!data.error) res=data;
-    }catch(e){ console.warn("IA indisponível:",e); }
+      if(error) throw error;
+      if(data&&!data.error) res=data; else aiErr=String(data?.error||"resposta vazia");
+    }catch(e){ console.warn("IA indisponível:",e); aiErr=e?.message||String(e); }
   }
   if(!res){ res=parseLocal(text); ai="local"; }
   const byNorm=new Map(S.tecnicas.map(x=>[norm(x.nome),x.nome]));
@@ -1456,6 +1459,7 @@ async function structure(f,text){
   S.draft={...newDraft(), type:res.tipo||S.draft.type, dur:res.duracao_min??90, rolls:res.rolas??0, sub:res.finalizei??0, tapped:res.finalizado??0,
     intensity:res.intensidade??3, techs, note:res.nota||"", src:"audio", ai, transcript:text};
   f.reg={step:"review"}; f.rec=false; f.keepScroll=false; render(f);
+  if(aiErr) toast(f,"A IA não respondeu ("+aiErr.slice(0,80)+"). Organizei por regras simples.",true);
 }
 
 function navTo(f,screen,push=true){

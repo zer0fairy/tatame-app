@@ -1,7 +1,7 @@
 {
-  "name": "grau-android",
+  "name": "tatame-android",
   "private": true,
-  "description": "Grau empacotado como app Android (Capacitor). O app em si é o index.html da raiz.",
+  "description": "Tatame empacotado como app Android (Capacitor). O app em si é o index.html da raiz.",
   "scripts": {
     "copy": "node -e \"require('fs').copyFileSync('../index.html','www/index.html')\"",
     "sync": "npm run copy && npx cap sync android",

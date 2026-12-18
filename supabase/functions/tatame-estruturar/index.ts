@@ -1,4 +1,4 @@
-// Grau · organiza a transcrição de um treino de jiu-jitsu em campos do diário.
+// Tatame · organiza a transcrição de um treino de jiu-jitsu em campos do diário.
 // Chamada pelo app com o token do usuário logado. A chave da API do Claude fica
 // no segredo ANTHROPIC_API_KEY do projeto Supabase, nunca no navegador.
 import Anthropic from "npm:@anthropic-ai/sdk";
@@ -50,7 +50,7 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   if (req.method !== "POST") return json({ error: "método não permitido" }, 405);
 
-  // Só quem já tem perfil no Grau usa a IA: a RLS garante que estranhos não têm perfil.
+  // Só quem já tem perfil no Tatame usa a IA: a RLS garante que estranhos não têm perfil.
   const auth = req.headers.get("Authorization") ?? "";
   const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_ANON_KEY")!, {
     global: { headers: { Authorization: auth } },
