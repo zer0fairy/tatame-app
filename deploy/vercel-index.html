@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grau</title>
+</head>
+<body style="font-family:system-ui;background:#E6E8EC;color:#5D606B;display:grid;place-items:center;min-height:100vh;margin:0">
+<p id="msg">Carregando…</p>
+<script>
+/* Publicado como index.html no projeto Vercel "tatame-grau".
+   Carrega o app direto da branch no GitHub: cada push aparece aqui sem novo deploy. */
+const SRC = "https://raw.githubusercontent.com/zer0fairy/tatame-app/claude/zealous-cannon-7603q9/index.html";
+fetch(SRC, {cache: "no-cache"})
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
+  .then(html => { document.open(); document.write(html); document.close(); })
+  .catch(e => { document.getElementById("msg").textContent = "Não foi possível carregar o app (" + e.message + "). Tente recarregar."; });
+</script>
+</body>
+</html>
