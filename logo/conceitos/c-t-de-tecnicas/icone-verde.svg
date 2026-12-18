@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img"><title>Tatame</title><rect width="256" height="256" rx="56" fill="#2BC48F"/><g transform="translate(38.4 38.4) scale(.7)">
+<path fill="#050505" fill-rule="evenodd" d="M 57 63 H 199 A 11 11 0 0 1 210 74 V 74 A 11 11 0 0 1 199 85 H 57 A 11 11 0 0 1 46 74 V 74 A 11 11 0 0 1 57 63 Z"/>
+<path fill="#050505" fill-rule="evenodd" d="M 128 74 H 128 A 11 11 0 0 1 139 85 V 185 A 11 11 0 0 1 128 196 H 128 A 11 11 0 0 1 117 185 V 85 A 11 11 0 0 1 128 74 Z"/>
+<path fill="#050505" fill-rule="evenodd" d="M 16 74 A 30 30 0 1 1 76 74 A 30 30 0 1 1 16 74 Z"/>
+<path fill="#050505" fill-rule="evenodd" d="M 180 74 A 30 30 0 1 1 240 74 A 30 30 0 1 1 180 74 Z"/>
+<path fill="#F5F5F7" fill-rule="evenodd" d="M 94 196 A 34 34 0 1 1 162 196 A 34 34 0 1 1 94 196 Z"/></g>
+</svg>
