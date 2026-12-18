@@ -338,6 +338,11 @@ textarea::placeholder{color:var(--ink-3)}
 .btn.ghost{background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line);height:56px}
 .row-btns{display:flex;gap:8px;margin-top:4px}
 .row-btns .ghost{flex:1}.row-btns .acc{flex:2;width:auto}
+.rec .live{color:#fff;font-size:15px;line-height:1.45;min-height:1.45em;margin-top:12px;text-align:left;max-height:150px;overflow:auto}
+.rec .live:empty::before{content:"A transcrição aparece aqui enquanto você fala.";color:rgba(255,255,255,.5)}
+.link{background:none;border:0;padding:0;color:var(--accent);font:inherit;font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.spin{width:38px;height:38px;border:3px solid rgba(255,255,255,.25);border-top-color:#fff;border-radius:50%;margin:20px auto 8px;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
 .ai-flag{display:flex;gap:8px;align-items:center;font-size:13px;font-weight:600;background:var(--soft);color:var(--accent);padding:10px 12px;border-radius:12px;margin-bottom:10px;line-height:1.35}
 .kv{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
 .kv div{background:var(--mat);border-radius:12px;padding:10px 12px}
@@ -710,14 +715,27 @@ function registrar(f){
   </div>
   <p class="hint">O áudio é opcional. Nada entra no diário sem a sua revisão.</p>`;
 
-  if(r.step==="audio") return head+`
-  <section class="rec ${f.rec?"on":""}">
-    <p>${f.rec?"Gravando… fale das posições, das rolas e do que quer lembrar.":"Toque para gravar. Por exemplo: “Aula de guarda, fiz cinco rolas, finalizei dois com triângulo…”"}</p>
-    <button class="rec-btn" data-act="${f.rec?"structure":"rec"}" aria-label="${f.rec?"Parar e organizar com IA":"Começar a gravar"}">${ic(f.rec?"stop":"mic")}</button>
-    ${f.rec?`<div class="wave" aria-hidden="true">${Array.from({length:24},(_,k)=>`<i style="--h:${8+(k*37)%26}px;--d:${(k%6)*.12}s"></i>`).join("")}</div><p class="num">0:42</p>`:`<p>Você confere tudo antes de salvar.</p>`}
-  </section>
-  ${f.rec?`<button class="btn acc" style="margin-top:12px" data-act="structure">${ic("spark","s")} Parar e organizar com IA</button>`:""}
-  <button class="btn ghost" style="width:100%;margin-top:10px" data-act="regstep" data-v="manual">Prefiro preencher à mão</button>`;
+  if(r.step==="audio"){
+    const manual=`<button class="btn ghost" style="width:100%;margin-top:10px" data-act="regstep" data-v="manual">Prefiro preencher à mão</button>`;
+    if(r.busy) return head+`<section class="rec" aria-live="polite"><div class="spin" aria-hidden="true"></div><p>Organizando o treino com IA…</p></section>`;
+    if(r.typing||!SR) return head+`
+    <div class="form-card"><span class="lbl">Conte como foi o treino</span>
+      <p class="hint" style="text-align:left;margin:2px 0 10px">${SR?"":"Este navegador não transcreve a fala direto. "}Escreva ou use o microfone do teclado para ditar.</p>
+      <textarea data-in="transcript" rows="6" placeholder="Ex.: Aula de guarda, uns noventa minutos. Fiz cinco rolas, finalizei dois com triângulo e bati uma vez.">${esc(d.transcript)}</textarea>
+    </div>
+    <button class="btn acc" data-act="structure">${ic("spark","s")} Organizar com IA</button>
+    ${SR?`<button class="btn ghost" style="width:100%;margin-top:10px" data-act="typing" data-v="0">${ic("mic","s")} Gravar em vez de escrever</button>`:""}
+    ${manual}`;
+    return head+`
+    <section class="rec ${f.rec?"on":""}">
+      <p>${f.rec?"Gravando… fale das posições, das rolas e do que quer lembrar.":"Toque para gravar. Por exemplo: “Aula de guarda, fiz cinco rolas, finalizei dois com triângulo…”"}</p>
+      <button class="rec-btn" data-act="${f.rec?"recstop":"rec"}" aria-label="${f.rec?"Parar e organizar com IA":"Começar a gravar"}">${ic(f.rec?"stop":"mic")}</button>
+      ${f.rec?`<div class="wave" aria-hidden="true">${Array.from({length:24},(_,k)=>`<i style="--h:${8+(k*37)%26}px;--d:${(k%6)*.12}s"></i>`).join("")}</div><p class="num rec-time">${mmss(REC.secs)}</p><p class="live" aria-live="polite">${esc(recText())}</p>`:`<p>Você confere tudo antes de salvar.</p>`}
+    </section>
+    ${f.rec?`<button class="btn acc" style="margin-top:12px" data-act="recstop">${ic("spark","s")} Parar e organizar com IA</button>`
+           :`<button class="btn ghost" style="width:100%;margin-top:12px" data-act="typing" data-v="1">${ic("pen","s")} Prefiro escrever o relato</button>`}
+    ${manual}`;
+  }
 
   if(r.step==="manual"){
     const step=(k,label,inc)=>`
@@ -744,7 +762,7 @@ function registrar(f){
   }
 
   return head+`
-  ${d.src==="audio"?`<div class="ai-flag">${ic("spark","s")} Organizado pela IA a partir do seu áudio. Confira e corrija o que estiver errado.</div>`:""}
+  ${d.src==="audio"?`<div class="ai-flag">${ic("spark","s")} ${d.ai==="local"?(S.demo?"No modo de exemplo, o relato é organizado por regras simples, sem IA. Confira e corrija.":"A IA não respondeu agora, então organizei por regras simples. Confira e corrija."):"Organizado pela IA a partir do seu relato. Confira e corrija o que estiver errado."}</div>`:""}
   <div class="form-card">
     <div class="log-head"><p>Hoje, ${hhmm(now)}</p><span class="gi-badge">${TIPO_NOME[d.type]}</span></div>
     <div class="kv">
@@ -759,7 +777,7 @@ function registrar(f){
     ${d.note?`<p class="note">${esc(d.note)}</p>`:""}
     ${d.note&&d.techs[0]?`<p class="hint" style="text-align:left;margin-top:10px">Ao confirmar, a anotação vira observação de ${esc(d.techs[0])} no seu mapa.</p>`:""}
   </div>
-  ${d.transcript?`<div class="form-card"><span class="lbl">O que você disse</span><p class="transcript">“${esc(d.transcript)}”</p></div>`:""}
+  ${d.transcript?`<div class="form-card"><span class="lbl">O que você disse</span><p class="transcript">“${esc(d.transcript)}”</p><button class="link" style="margin-top:8px" data-act="typing" data-v="1">Editar o texto e organizar de novo</button></div>`:""}
   <div class="row-btns">
     <button class="btn ghost" data-act="regstep" data-v="manual">${ic("pen","s")} Corrigir</button>
     <button class="btn acc" data-act="save" ${S.busy?"disabled":""}>${S.busy?"Salvando…":"Confirmar treino"}</button>
@@ -1083,9 +1101,110 @@ async function enter(user){
   theme(); renderAll();
 }
 
+/* ---------- M1: áudio → texto (navegador) → campos (IA) ---------- */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const REC={sr:null,f:null,final:"",interim:"",secs:0,timer:null,on:false,done:null};
+const mmss=n=>`${Math.floor(n/60)}:${String(n%60).padStart(2,"0")}`;
+const recText=()=>(REC.final+" "+REC.interim).replace(/\s+/g," ").trim();
+function recPaint(){
+  const el=REC.f?.el; if(!el) return;
+  const live=el.querySelector(".live"); if(live){ live.textContent=recText(); live.scrollTop=live.scrollHeight; }
+  const tm=el.querySelector(".rec-time"); if(tm) tm.textContent=mmss(REC.secs);
+}
+function startRec(f){
+  abortRec();
+  const sr=new SR(); sr.lang="pt-BR"; sr.continuous=true; sr.interimResults=true;
+  Object.assign(REC,{sr,f,final:"",interim:"",secs:0,on:true,done:null});
+  sr.onresult=e=>{
+    let interim="";
+    for(let i=e.resultIndex;i<e.results.length;i++){
+      const t=e.results[i][0].transcript;
+      if(e.results[i].isFinal) REC.final+=" "+t; else interim+=t;
+    }
+    REC.interim=interim; recPaint();
+  };
+  sr.onerror=e=>{
+    if(e.error==="no-speech"||e.error==="aborted") return;
+    const msg=e.error==="not-allowed"||e.error==="service-not-allowed"?"Sem permissão para o microfone. Libere nas configurações do navegador, ou escreva o relato."
+      :"A transcrição falhou. Você pode escrever o relato.";
+    const fr=REC.f; abortRec(); if(fr){ fr.rec=false; fr.reg.typing=true; toast(fr,msg,true); }
+  };
+  sr.onend=()=>{
+    if(REC.sr!==sr) return;
+    if(REC.on){ try{ sr.start(); }catch{} return; } // o Chrome para sozinho após silêncio: retoma
+    REC.done?.();
+  };
+  try{ sr.start(); }catch{ toast(f,"Não foi possível abrir o microfone.",true); return; }
+  REC.timer=setInterval(()=>{REC.secs++; recPaint()},1000);
+  f.rec=true; f.keepScroll=true; render(f);
+}
+function stopRec(){
+  return new Promise(res=>{
+    if(!REC.sr){ res(""); return; }
+    clearInterval(REC.timer); REC.on=false;
+    const fin=()=>{ const t=(REC.final+" "+REC.interim).replace(/\s+/g," ").trim(); REC.sr=null; REC.f=null; res(t); };
+    const to=setTimeout(fin,2000); REC.done=()=>{ clearTimeout(to); fin(); };
+    try{ REC.sr.stop(); }catch{ REC.done(); }
+  });
+}
+function abortRec(){
+  if(!REC.sr) return;
+  clearInterval(REC.timer); REC.on=false;
+  const sr=REC.sr, f=REC.f; REC.sr=null; REC.f=null;
+  try{ sr.abort(); }catch{}
+  if(f) f.rec=false;
+}
+const norm=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const NUMS={zero:0,um:1,uma:1,dois:2,duas:2,tres:3,quatro:4,cinco:5,seis:6,sete:7,oito:8,nove:9,dez:10,onze:11,doze:12,treze:13,quatorze:14,catorze:14,quinze:15,dezesseis:16,dezessete:17,dezoito:18,dezenove:19,vinte:20,trinta:30,quarenta:40,cinquenta:50,sessenta:60,setenta:70,oitenta:80,noventa:90,cem:100};
+function digits(t){
+  const W=Object.keys(NUMS).join("|");
+  t=t.replace(/\b(vinte|trinta|quarenta|cinquenta|sessenta|setenta|oitenta|noventa) e (um|uma|dois|duas|tres|quatro|cinco|seis|sete|oito|nove)\b/g,(_,a,b)=>NUMS[a]+NUMS[b]);
+  return t.replace(new RegExp(`\\b(${W})\\b`,"g"),w=>NUMS[w]);
+}
+// Plano B sem IA: regras simples para o relato em português.
+function parseLocal(text){
+  const t=digits(norm(text)), num=re=>{const m=t.match(re); return m?Number(m[1]):null};
+  let dur=null, m;
+  if((m=t.match(/(\d+)\s*h(?:ora)?s?\s*e\s*meia/))) dur=m[1]*60+30;
+  else if(/\bhora e meia\b/.test(t)) dur=90;
+  else if((m=t.match(/(\d+)\s*min/))) dur=+m[1];
+  else if((m=t.match(/(\d+)\s*horas?\b/))) dur=m[1]*60;
+  else if(/\bmeia hora\b/.test(t)) dur=30;
+  const rolas=num(/(\d+)\s*(?:rolas?|rounds?|lutas?)\b/)??num(/\brol(?:ei|amos)\b[^.\d]{0,15}(\d+)/);
+  const finalizei=/\bnao finalizei\b/.test(t)?0:num(/\bfinalizei\b[^.\d]{0,25}(\d+)/)??num(/(\d+)\s*finalizac/);
+  const finalizado=/\bnao (?:bati|fui finalizad)/.test(t)?0:num(/\b(?:bati|fui finalizad[oa]|me finalizaram)\b[^.\d]{0,20}(\d+)/);
+  const intensidade=/\bmuito (?:pesad|puxad|intens|fort)/.test(t)?5:/\b(?:pesad|puxad|intens|fort)/.test(t)?4:/\b(?:leve|tranquil|so drill)/.test(t)?2:null;
+  const tipo=/\bopen ?mat\b/.test(t)?"open_mat":/\btreino livre\b/.test(t)?"livre":/\baula\b/.test(t)?"aula":null;
+  const tecnicas=S.tecnicas.map(x=>({n:x.nome,i:t.indexOf(digits(norm(x.nome)))})).filter(x=>x.i>=0).sort((a,b)=>a.i-b.i).map(x=>x.n);
+  const frases=text.split(/(?<=[.!?])\s+/).map(x=>x.trim()).filter(Boolean);
+  const alvo=tecnicas[0]?norm(tecnicas[0]):null;
+  const nota=(frases.find(f=>alvo&&norm(f).includes(alvo)&&!/\d/.test(digits(norm(f))))||(frases.length>1&&!/\d/.test(digits(norm(frases.at(-1))))?frases.at(-1):"")||"");
+  return {tipo,duracao_min:dur,rolas,finalizei,finalizado,intensidade,tecnicas,nota};
+}
+async function structure(f,text){
+  text=String(text||"").trim();
+  if(!text){ f.reg.typing=!SR||f.reg.typing; toast(f,"Não captei nada. Grave de novo ou escreva o relato.",true); return; }
+  f.reg.busy=true; f.keepScroll=true; render(f);
+  let res=null, ai="claude";
+  if(!S.demo){
+    try{
+      const {data,error}=await sb.functions.invoke("tatame-estruturar",{body:{texto:text,tecnicas:S.tecnicas.map(x=>x.nome),tipo:S.draft.type}});
+      if(error) throw error; if(data&&!data.error) res=data;
+    }catch(e){ console.warn("IA indisponível:",e); }
+  }
+  if(!res){ res=parseLocal(text); ai="local"; }
+  const byNorm=new Map(S.tecnicas.map(x=>[norm(x.nome),x.nome]));
+  const techs=[...new Set((res.tecnicas||[]).map(n=>byNorm.get(norm(n))||n))];
+  const nn=norm(res.nota), cit=techs.find(n=>nn&&nn.includes(norm(n))); // a anotação vira observação da técnica que ela cita
+  if(cit) techs.splice(0,techs.length,cit,...techs.filter(n=>n!==cit));
+  S.draft={...newDraft(), type:res.tipo||S.draft.type, dur:res.duracao_min??90, rolls:res.rolas??0, sub:res.finalizei??0, tapped:res.finalizado??0,
+    intensity:res.intensidade??3, techs, note:res.nota||"", src:"audio", ai, transcript:text};
+  f.reg={step:"review"}; f.rec=false; f.keepScroll=false; render(f);
+}
+
 async function onClick(f,e){
   const t=e.target.closest("[data-go],[data-act]"); if(!t||t.disabled) return;
-  if(t.dataset.go){ f.screen=t.dataset.go; f.toast=null; if(f.screen==="registrar"){f.reg={step:"start"};f.rec=false} if(f.screen==="home") f.first=true; if(f.screen==="onboarding") S.ob=null; render(f); return; }
+  if(t.dataset.go){ abortRec(); f.screen=t.dataset.go; f.toast=null; if(f.screen==="registrar"){f.reg={step:"start"};f.rec=false} if(f.screen==="home") f.first=true; if(f.screen==="onboarding") S.ob=null; render(f); return; }
   const a=t.dataset.act, v=t.dataset.v, d=S.draft;
 
   /* conta */
@@ -1107,15 +1226,11 @@ async function onClick(f,e){
 
   /* M1 */
   if(a==="start"){ f.screen="registrar"; f.toast=null; f.rec=false; d.src=v; f.reg={step:v}; render(f); return; }
-  if(a==="regstep"){ f.reg.step=v; if(v==="audio"){f.rec=false; d.src="audio"} if(v==="manual"&&!d.transcript) d.src="manual"; render(f); return; }
-  if(a==="rec"){ f.rec=true; f.keepScroll=true; render(f); return; }
-  if(a==="structure"){
-    // Simulação: a transcrição e a organização por IA ainda não estão ligadas.
-    S.draft={...newDraft(), type:d.type, dur:75, rolls:5, sub:2, tapped:1, intensity:4, techs:["Guarda fechada","Triângulo"],
-      note:"Triângulo saiu quando angulei o quadril antes de fechar.", src:"audio",
-      transcript:"Aula de guarda fechada hoje, uns setenta e cinco minutos. Fiz cinco rolas, finalizei dois com triângulo e bati uma vez. O triângulo saiu quando angulei o quadril antes de fechar."};
-    f.rec=false; f.reg.step="review"; render(f); return;
-  }
+  if(a==="regstep"){ abortRec(); f.reg.step=v; f.reg.typing=false; if(v==="audio"){f.rec=false; d.src="audio"} if(v==="manual"&&!d.transcript) d.src="manual"; render(f); return; }
+  if(a==="rec"){ startRec(f); return; }
+  if(a==="recstop"){ const text=await stopRec(); if(!f.rec) return; f.rec=false; d.transcript=text; await structure(f,text); return; }
+  if(a==="typing"){ abortRec(); f.reg.step="audio"; f.reg.typing=v==="1"; d.src="audio"; render(f); return; }
+  if(a==="structure"){ await structure(f,d.transcript); return; }
   if(a==="save"){
     S.busy=true; render(f);
     try{ await saveTreino(d); }catch(err){ S.busy=false; toast(f,errMsg(err),true); return; }
@@ -1195,6 +1310,7 @@ async function onClick(f,e){
 function onInput(f,e){
   const k=e.target.dataset.in; if(!k) return;
   if(k==="note"){ S.draft.note=e.target.value; return; }
+  if(k==="transcript"){ S.draft.transcript=e.target.value; return; }
   if(k==="tf-nome"&&f.techForm){ f.techForm.nome=e.target.value; return; }
   if(k==="tf-pos"&&f.techForm){ f.techForm.de_posicao=e.target.value; return; }
   if((k==="pl-n"||k==="pl-w")&&f.planEdit){ f.planEdit[+e.target.dataset.i][k==="pl-n"?0:1]=e.target.value; return; }
