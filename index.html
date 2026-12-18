@@ -310,6 +310,68 @@ textarea::placeholder{color:var(--ink-3)}
   .status{visibility:hidden;height:12px}
   .scroll{top:12px}
 }
+
+/* ---------- MVP: hub, diário, mapa, faixa, onboarding ---------- */
+.next-foot.acts{justify-content:flex-start}
+.next-foot.acts .btn{flex:1}
+.goal{background:var(--card);border-radius:var(--r-l);padding:14px 16px;margin-top:8px}
+.goal-row{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;color:var(--ink-2);margin-bottom:8px}
+.goal-row b{font-weight:700;color:var(--ink)}
+.meter{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.meter b{display:block;height:100%;border-radius:4px;background:var(--accent)}
+.log + .log{margin-top:8px}
+.flow{font-size:13px;color:var(--ink-2);margin:-10px 2px 14px}
+.hint{font-size:13px;line-height:1.45;color:var(--ink-3);text-align:center;margin-top:14px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{background:var(--card);border-radius:var(--r-l);padding:16px;text-align:left;display:flex;flex-direction:column;gap:8px}
+.opt .oi{width:42px;height:42px;border-radius:12px;background:var(--soft);color:var(--accent);display:grid;place-items:center}
+.opt h3{font-size:16px;font-weight:720}
+.opt p{font-size:12.5px;line-height:1.4;color:var(--ink-2)}
+.rec{background:var(--ink);color:#fff;border-radius:var(--r-xl);padding:24px 18px;text-align:center}
+.rec p{font-size:14px;line-height:1.45;color:rgba(255,255,255,.72)}
+.rec-btn{width:96px;height:96px;border-radius:50%;background:var(--accent-dark);color:var(--on-accent-dark);display:grid;place-items:center;margin:18px auto}
+.rec-btn svg{width:34px;height:34px}
+.rec.on .rec-btn{background:var(--red);color:#fff;box-shadow:0 0 0 10px rgba(200,36,43,.2)}
+.wave{display:flex;gap:3px;justify-content:center;align-items:center;height:36px;margin-bottom:8px}
+.wave i{width:3px;border-radius:2px;background:rgba(255,255,255,.55);height:var(--h);animation:wv .9s ease-in-out infinite alternate;animation-delay:var(--d)}
+@keyframes wv{to{height:5px}}
+.btn.ghost{background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line);height:56px}
+.row-btns{display:flex;gap:8px;margin-top:4px}
+.row-btns .ghost{flex:1}.row-btns .acc{flex:2;width:auto}
+.ai-flag{display:flex;gap:8px;align-items:center;font-size:13px;font-weight:600;background:var(--soft);color:var(--accent);padding:10px 12px;border-radius:12px;margin-bottom:10px;line-height:1.35}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.kv div{background:var(--mat);border-radius:12px;padding:10px 12px}
+.kv span{font-size:12px;color:var(--ink-2);display:block}
+.kv b{font-size:18px;font-weight:750}
+.transcript{font-size:14px;line-height:1.5;color:var(--ink-2);font-style:italic}
+.tech[aria-expanded="true"]{border-radius:var(--r-m) var(--r-m) 0 0;margin-bottom:0}
+.obs{background:var(--card);border-radius:0 0 var(--r-m) var(--r-m);padding:0 14px 10px 68px;margin-bottom:8px;list-style:none}
+.obs li{font-size:13.5px;line-height:1.45;color:var(--ink-2);padding:8px 0;border-top:1px solid var(--line)}
+.req{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.req:first-child{padding-top:0}.req:last-child{border:0;padding-bottom:0}
+.req .ck{width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--ink-3)}
+.req .ck.ok{background:var(--accent);color:var(--on-accent);box-shadow:none}
+.req > div{flex:1;min-width:0}
+.req h3{font-size:15px;font-weight:680}
+.req p{font-size:12.5px;color:var(--ink-2);margin:2px 0 0}
+.req .meter{margin-top:8px}
+.callout{margin-top:10px;font-size:13.5px;line-height:1.45;color:var(--ink-2);box-shadow:inset 0 0 0 1.5px var(--line);border-radius:var(--r-l);padding:12px 14px;display:flex;gap:10px;align-items:flex-start}
+.set-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.set-row + .set-row{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.set-row h3{font-size:15px;font-weight:680}
+.set-row p{font-size:12.5px;color:var(--ink-2);margin-top:2px}
+.tgl{width:50px;height:30px;border-radius:999px;background:var(--line);position:relative;flex:none}
+.tgl::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .2s}
+.tgl[aria-checked="true"]{background:var(--accent)}
+.tgl[aria-checked="true"]::after{transform:translateX(20px)}
+.ob-hero{margin:14px 2px 20px}
+.ob-hero h1{font-size:28px;line-height:1.05;font-weight:850;font-variation-settings:"wdth" 122;letter-spacing:-.02em;margin-top:16px}
+.ob-hero p{font-size:14.5px;line-height:1.45;color:var(--ink-2);margin-top:8px}
+.ob-belts{display:flex;flex-direction:column;gap:6px}
+.ob-belt{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:var(--mat);font-weight:600;font-size:15px;text-align:left}
+.ob-belt[aria-pressed="true"]{background:var(--ink);color:#fff}
+select{width:100%;height:44px;border:0;border-radius:12px;background:var(--mat);padding:0 10px;font:inherit;font-size:14.5px;font-weight:600;color:var(--ink)}
+.avatar{cursor:pointer}
 </style>
 </head>
 <body>
@@ -319,7 +381,7 @@ textarea::placeholder{color:var(--ink-3)}
       <span class="brand-mark" aria-hidden="true"></span>
       <div>
         <h1>Grau</h1>
-        <p>Diário de treino para quem vive o tatame. Cada telefone abaixo funciona: navegue, registre um treino e veja a faixa avançar.</p>
+        <p>MVP do diário de jiu-jitsu: diário de treino (M1), mapa de técnicas (M2) e rumo à próxima faixa (M3). Cada telefone funciona: registre um treino e veja o resto reagir.</p>
       </div>
     </div>
     <div class="switch">
@@ -340,13 +402,39 @@ const BELTS = {
 };
 const ORDER = ["branca","azul","roxa","marrom","preta"];
 const SINCE = ["jan. 2017","ago. 2018","mar. 2021","fev. 2024","out. 2026"];
+const MES = ["jan.","fev.","mar.","abr.","mai.","jun.","jul.","ago.","set.","out.","nov.","dez."];
+const MES_LONGO = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+const TODAY = 2; // quarta, 17 de dezembro de 2026 (0 = segunda)
+const NOW_M = 2026*12+11;
+const TYPES = ["Aula","Open mat","Treino livre"];
+
+/* M2: mapa de técnicas, em posições, saídas e finalizações */
+const TECHS = [
+  {n:"Guarda fechada",c:"Posições",p:"Por baixo",st:"d",obs:["Quebrar a postura antes de atacar."]},
+  {n:"Meia-guarda",c:"Posições",p:"Por baixo, com underhook",st:"t",obs:[]},
+  {n:"Montada",c:"Posições",p:"Por cima",st:"d",obs:["Pés por baixo das coxas dele seguram melhor."]},
+  {n:"Costas com cinto",c:"Posições",p:"Ganchos e pegada cruzada",st:"t",obs:["Cinto primeiro, ganchos depois."]},
+  {n:"Saída da montada (upa)",c:"Saídas",p:"Montada, por baixo",st:"t",obs:[]},
+  {n:"Saída do cem-quilos",c:"Saídas",p:"Cem-quilos, por baixo",st:"a",obs:[]},
+  {n:"Fuga das costas",c:"Saídas",p:"Costas, por baixo",st:"a",obs:[]},
+  {n:"Triângulo",c:"Finalizações",p:"Guarda fechada",st:"d",obs:["Angular o quadril antes de fechar."]},
+  {n:"Armlock da montada",c:"Finalizações",p:"Montada",st:"d",obs:[]},
+  {n:"Kimura",c:"Finalizações",p:"Meia-guarda por baixo",st:"t",obs:["Entrou quando ele apoiou a mão no tatame."]},
+  {n:"Mata-leão",c:"Finalizações",p:"Costas",st:"t",obs:[]}
+];
+const ST = {a:"Aprendendo",t:"Treinando",d:"Dominada"};
+const PLAN = [["Guarda fechada","puxar e quebrar a postura"],["Triângulo","se ele colocar uma mão para dentro"],["Kimura","se ele apoiar a mão no tatame"],["Costas com cinto","quando ele defender virando"],["Mata-leão","fechar a luta"]];
+
+function newDraft(){return {type:"Aula",dur:90,rolls:5,sub:2,tapped:1,intensity:3,techs:[],note:"",src:"manual",transcript:""}}
 
 const S = {
-  belt:"roxa", grau:2, done:38, goal:60,
-  monthSessions:12, minutes:1110, streak:9, checkedIn:false, toast:null,
-  draft:{type:"Gi", dur:90, rolls:5, sub:3, tapped:1, intensity:3, techs:["Passagem toreando"], note:""},
-  techFilter:"Todas", techQuery:"",
-  logs:[{when:"Ontem, 20:00", title:"Gi fundamentos", type:"Gi", dur:90, rolls:5, sub:3, note:"Toreando entrou fácil quando controlei a calça antes de girar."}]
+  belt:"roxa", grau:2, gradM:2, gradY:2025, done:38, goal:60, weekGoal:3, reminders:true,
+  monthSessions:12, minutes:1110, streak:9,
+  draft:newDraft(), techFilter:"Todas", techQuery:"",
+  logs:[
+    {day:1,when:"Ontem, 20:00",type:"Aula",dur:90,rolls:5,sub:3,techs:["Kimura"],note:"Kimura entrou quando ele apoiou a mão no tatame.",src:"manual"},
+    {day:0,when:"Segunda, 19:30",type:"Open mat",dur:60,rolls:6,sub:2,techs:["Triângulo"],note:"",src:"audio"}
+  ]
 };
 
 const I = {
@@ -354,21 +442,31 @@ const I = {
   cal:'<rect x="4" y="5" width="16" height="16" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/>',
   plus:'<path d="M12 5v14M5 12h14"/>',
   minus:'<path d="M5 12h14"/>',
-  book:'<path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19M9 7h6"/>',
-  chart:'<path d="M5 20V11M12 20V5M19 20v-6"/>',
   bell:'<path d="M6 16v-5a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
   clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
   user:'<circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/>',
-  pin:'<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
   flame:'<path d="M12 21c3.9 0 6.5-2.6 6.5-6.3 0-4.2-3.4-6.4-4.4-10.2-2.3 1.4-3.6 3.6-3.6 6-1-.6-1.8-1.8-2-3-1.7 1.7-3 4.2-3 7.2C5.5 18.4 8.1 21 12 21z"/>',
   search:'<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/>',
   check:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',
   back:'<path d="m14.5 5-7 7 7 7"/>',
-  more:'<circle cx="6" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18" cy="12" r="1.2"/>'
+  mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>',
+  pen:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>',
+  spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>',
+  stop:'<rect x="7" y="7" width="10" height="10" rx="2"/>',
+  list:'<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>',
+  map:'<path d="M9 4 3 6.5V20l6-2.5 6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/>',
+  belt:'<rect x="3" y="9" width="18" height="6" rx="1.5"/><path d="M14 9v6M17 9v6"/>',
+  lock:'<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>'
 };
 const ic = (n,c="") => `<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
 const B = () => BELTS[S.belt];
 const hm = m => `${Math.floor(m/60)}h${String(m%60).padStart(2,"0")}`;
+const gradTxt = () => `${MES[S.gradM]} ${S.gradY}`;
+const monthsInGrau = () => Math.max(0, NOW_M-(S.gradY*12+S.gradM));
+function tempo(m){const y=Math.floor(m/12), r=m%12; const a=y?`${y} ${y>1?"anos":"ano"}`:"", b=r?`${r} ${r>1?"meses":"mês"}`:""; return [a,b].filter(Boolean).join(" e ")||"menos de 1 mês"}
+function nextLbl(){ if(S.grau<4) return `${S.grau+1}º grau`; const i=ORDER.indexOf(S.belt); return i<4?`faixa ${BELTS[ORDER[i+1]].name.toLowerCase()}`:"próximo grau"; }
+const weekCount = () => S.logs.filter(l=>l.day!=null).length;
+const logTitle = l => l.techs[0]?`${l.type}: ${l.techs[0].toLowerCase()}`:l.type;
 
 function beltEl(anim){
   const b = B(), pct = Math.round(S.done/S.goal*100);
@@ -378,181 +476,226 @@ function beltEl(anim){
     else if(k===S.grau) slots += `<span class="slot pend"><span class="fill" style="--p:${pct}%"></span></span>`;
     else slots += `<span class="slot"></span>`;
   }
-  return `<div class="belt ${b.light?"light":""} ${anim?"belt-anim":""}" role="img" aria-label="Faixa ${b.name.toLowerCase()} com ${S.grau} graus; ${pct}% do caminho até o próximo grau"><div class="belt-bar">${slots}</div></div>`;
+  return `<div class="belt ${b.light?"light":""} ${anim?"belt-anim":""}" role="img" aria-label="Faixa ${b.name.toLowerCase()} com ${S.grau} graus; ${pct}% da frequência até o ${nextLbl()}"><div class="belt-bar">${slots}</div></div>`;
+}
+function logCard(l){
+  return `<article class="log">
+    <div class="log-head"><p>${l.when}${l.src==="audio"?" · por áudio":""}</p><span class="gi-badge">${l.type}</span></div>
+    <h3>${esc(logTitle(l))}</h3>
+    <div class="tags"><span class="tag">${l.dur} min</span><span class="tag">${l.rolls} rolas</span><span class="tag">${l.sub} finalizações</span></div>
+    ${l.note?`<p class="note">${esc(l.note)}</p>`:""}
+  </article>`;
 }
 
-/* ---------- telas ---------- */
+/* ---------- Hoje: hub de ações ---------- */
 function home(f){
-  const b = B();
-  const days=[["Seg",15,1],["Ter",16,1],["Qua",17,0,"today"],["Qui",18],["Sex",19],["Sáb",20],["Dom",21,0,"rest"]];
-  const last = S.logs[0];
+  const b = B(), wk = weekCount(), trained = new Set(S.logs.map(l=>l.day));
+  const days = ["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"];
+  const left = S.goal-S.done;
   return `
   <header class="top">
-    <div class="avatar" aria-hidden="true">RS</div>
+    <button class="avatar" data-go="onboarding" aria-label="Editar faixa, graus e data da graduação">RS</button>
     <div class="who"><p>Quarta, 17 de dezembro</p><h1>Boa noite, Rafa</h1></div>
-    <button class="icon-btn" aria-label="Avisos, 1 novo">${ic("bell")}<span class="dot"></span></button>
+    <button class="icon-btn" aria-label="Lembretes">${ic("bell")}</button>
   </header>
 
   <section class="belt-card" aria-label="Sua faixa">
     <div class="belt-head">
       <h2 class="rank">Faixa ${b.name.toLowerCase()}<small>${S.grau}º grau</small></h2>
-      <span class="since">Desde ${SINCE[ORDER.indexOf(S.belt)]}</span>
+      <span class="since">Último grau: ${gradTxt()}</span>
     </div>
     ${beltEl(f.first)}
     <div class="belt-foot">
-      <span class="big num">${S.done}</span><span class="of">de ${S.goal} treinos até o ${Math.min(S.grau+1,4)}º grau</span>
-      <span class="left">faltam ${S.goal-S.done}</span>
+      <span class="big num">${S.done}</span><span class="of">de ${S.goal} treinos até o ${nextLbl()}</span>
+      <span class="left">${left>0?`faltam ${left}`:"frequência cumprida"}</span>
     </div>
   </section>
 
-  <div class="sec"><h2>Esta semana</h2><button data-go="agenda">Agenda</button></div>
+  <section class="next" aria-label="Registrar treino de hoje">
+    <div class="next-top"><span class="pill dark live">Hoje, quarta</span>${trained.has(TODAY)?`<span class="pill dark">${ic("check","s")} treino registrado</span>`:""}</div>
+    <h3>${trained.has(TODAY)?"Treinou de novo?":"Como foi o treino?"}</h3>
+    <div class="meta"><div>Fale por um minuto e a IA organiza, ou preencha à mão. Nada é salvo antes da sua revisão.</div></div>
+    <div class="next-foot acts">
+      <button class="btn acc-dark" data-act="start" data-v="audio">${ic("mic","s")} Gravar áudio</button>
+      <button class="btn done" data-act="start" data-v="manual">${ic("pen","s")} Manual</button>
+    </div>
+  </section>
+
+  <div class="sec"><h2>Esta semana</h2><button data-go="diario">Diário</button></div>
   <div class="week">
-    ${days.map(([d,n,t,c])=>`<div class="day ${t?"trained":""} ${c||""}" aria-label="${d} ${n}${t?", treinou":""}"><span>${d}</span><b class="num">${n}</b><i></i></div>`).join("")}
+    ${days.map((d,k)=>`<div class="day ${trained.has(k)?"trained":""} ${k===TODAY?"today":""}" aria-label="${d} ${15+k}${trained.has(k)?", treinou":""}"><span>${d}</span><b class="num">${15+k}</b><i></i></div>`).join("")}
   </div>
-
-  <section class="next" aria-label="Próxima aula">
-    <div class="next-top"><span class="pill dark live">Hoje, 19:30</span><span class="pill dark">começa em 1h20</span></div>
-    <h3>No-gi avançado</h3>
-    <div class="meta">
-      <div>${ic("user","s")} Prof. Marcos Lima</div>
-      <div>${ic("pin","s")} Tatame 2, Academia Leão</div>
-    </div>
-    <div class="next-foot">
-      <div class="faces"><b style="background:#F2C9A8">JP</b><b style="background:#BFD7F5">AL</b><b style="background:#D9CDF7">MT</b><small>+14 vão</small></div>
-      ${S.checkedIn
-        ? `<button class="btn done" data-act="checkin">${ic("check","s")} Presença confirmada</button>`
-        : `<button class="btn acc-dark" data-act="checkin">Fazer check-in</button>`}
-    </div>
-  </section>
+  <div class="goal">
+    <div class="goal-row"><span>Meta semanal</span><b>${wk} de ${S.weekGoal} treinos</b></div>
+    <div class="meter"><b style="width:${Math.min(100,wk/S.weekGoal*100)}%"></b></div>
+  </div>
 
   <div class="stats">
     <div class="stat"><div class="num">${S.monthSessions}</div><p>treinos em dezembro</p></div>
     <div class="stat"><div class="num">${hm(S.minutes)}</div><p>de tatame no mês</p></div>
-    <div class="stat"><div class="num">${S.streak}${ic("flame","s flame")}</div><p>semanas sem faltar</p></div>
+    <div class="stat"><div class="num">${S.streak}${ic("flame","s flame")}</div><p>semanas batendo a meta</p></div>
   </div>
 
-  <div class="sec"><h2>Último treino</h2><button data-go="progresso">Histórico</button></div>
-  <article class="log">
-    <div class="log-head"><p>${last.when}</p><span class="gi-badge">${last.type}</span></div>
-    <h3>${last.title}</h3>
-    <div class="tags"><span class="tag">${last.dur} min</span><span class="tag">${last.rolls} rolas</span><span class="tag">${last.sub} finalizações</span></div>
-    ${last.note?`<p class="note">${esc(last.note)}</p>`:""}
-  </article>`;
+  <div class="sec"><h2>Último treino</h2><button data-go="diario">Ver todos</button></div>
+  ${logCard(S.logs[0])}`;
 }
 
-function agenda(){
-  const days=[["Seg",15],["Ter",16],["Qua",17,"today"],["Qui",18],["Sex",19],["Sáb",20],["Dom",21]];
+/* ---------- Diário (histórico) ---------- */
+function diario(){
   return `
-  <div class="page-title"><h1>Agenda</h1><button class="icon-btn" aria-label="Escolher academia">${ic("pin")}</button></div>
-  <div class="week">${days.map(([d,n,c])=>`<div class="day ${c||""}"><span>${d}</span><b class="num">${n}</b><i></i></div>`).join("")}</div>
-  <div class="sec"><h2>Quarta, Academia Leão</h2></div>
-  <div class="cls"><time>07:00</time><div class="cls-card muted"><h3>Gi fundamentos</h3><p>Prof. Ana Ribeiro, todas as faixas</p></div></div>
-  <div class="cls"><time>12:15</time><div class="cls-card muted"><h3>Drill e rola livre</h3><p>Prof. Marcos Lima, 60 min</p></div></div>
-  <div class="now-line">Agora, 18:10</div>
-  <div class="cls"><time>18:00</time><div class="cls-card"><h3>Kids 7 a 12 anos</h3><p>Prof. Ana Ribeiro, turma infantil</p></div></div>
-  <div class="cls"><time>19:30</time><div class="cls-card hi"><h3>No-gi avançado</h3><p>Prof. Marcos Lima, azul em diante</p>
-    <div class="cls-row"><span class="spots">17 de 24 vagas</span>
-    ${S.checkedIn?`<button class="btn done mini" data-act="checkin">${ic("check","s")} Confirmado</button>`:`<button class="btn acc-dark mini" data-act="checkin">Fazer check-in</button>`}</div></div></div>
-  <div class="cls"><time>21:00</time><div class="cls-card"><h3>Open mat</h3><p>Livre, traga seu parceiro</p>
-    <div class="cls-row"><span class="spots">8 de 30 vagas</span><button class="btn line mini">Reservar</button></div></div></div>`;
+  <div class="page-title"><h1>Diário</h1><button class="icon-btn" data-act="start" data-v="manual" aria-label="Registrar treino">${ic("plus")}</button></div>
+  <div class="callout" style="margin:0 0 14px">${ic("lock","s")}<span>Seu diário é privado. Cada treino confirmado conta uma vez na sua frequência.</span></div>
+  ${S.logs.map(logCard).join("")}`;
 }
 
-const TECHS = [
-  ["Passagem toreando","Passagem","Guarda aberta, em pé",3,"t"],
-  ["Triângulo da guarda fechada","Finalização","Guarda fechada",4,"d"],
-  ["Raspagem de gancho","Raspagem","Meia-guarda borboleta",2,"t"],
-  ["Berimbolo","Costas","De la Riva",1,"a"],
-  ["Armlock da montada","Finalização","Montada",4,"d"],
-  ["Kimura da meia-guarda","Finalização","Meia-guarda por baixo",3,"t"],
-  ["Single leg","Quedas","Em pé",1,"a"],
-  ["Guarda X","Guarda","Guarda aberta",2,"t"],
-  ["Pegada de costas com cinto","Costas","Costas",3,"d"]
-];
-const ST = {a:"Aprendendo",t:"Treinando",d:"Dominada"};
-function tecnicas(){
-  const cats=["Todas","Guarda","Passagem","Raspagem","Finalização","Costas","Quedas"];
+/* ---------- M1: registrar treino (áudio ou manual → revisão → confirmado) ---------- */
+function registrar(f){
+  const r = f.reg, d = S.draft;
+  const back = {start:`data-go="home"`, audio:`data-act="regstep" data-v="start"`, manual:`data-act="regstep" data-v="start"`, review:`data-act="regstep" data-v="${d.src==="audio"?"audio":"manual"}"`}[r.step];
+  const title = {start:"Registrar treino", audio:"Gravar áudio", manual:"Registro manual", review:"Revise o treino"}[r.step];
+  const n = {start:1, audio:2, manual:2, review:3}[r.step];
+  const head = `<div class="page-title"><button class="icon-btn" ${back} aria-label="Voltar">${ic("back")}</button><h1>${title}</h1></div>
+    <p class="flow">Passo ${n} de 3 · ${["tipo de treino","registro","revisão"][n-1]}</p>`;
+
+  if(r.step==="start") return head + `
+  <div class="form-card"><span class="lbl">O que foi hoje</span>
+    <div class="seg" role="group" aria-label="Tipo de treino">${TYPES.map(t=>`<button data-act="type" data-v="${t}" aria-pressed="${d.type===t}">${t}</button>`).join("")}</div>
+    <div class="when" style="margin-top:10px"><div>${ic("cal","s")} Hoje, 17 dez.</div><div>${ic("clock","s")} 19:30</div></div>
+  </div>
+  <div class="sec" style="margin-top:18px"><h2>Como quer registrar</h2></div>
+  <div class="opts">
+    <button class="opt" data-act="regstep" data-v="audio"><span class="oi">${ic("mic")}</span><h3>Por áudio</h3><p>Conte como foi. A IA organiza os dados para você conferir.</p></button>
+    <button class="opt" data-act="regstep" data-v="manual"><span class="oi">${ic("pen")}</span><h3>Manual</h3><p>Preencha duração, rolas e técnicas.</p></button>
+  </div>
+  <p class="hint">O áudio é opcional. Nada entra no diário sem a sua revisão.</p>`;
+
+  if(r.step==="audio") return head + `
+  <section class="rec ${f.rec?"on":""}">
+    <p>${f.rec?"Gravando… fale das posições, das rolas e do que quer lembrar.":"Toque para gravar. Por exemplo: “Aula de guarda, fiz cinco rolas, finalizei dois com triângulo…”"}</p>
+    <button class="rec-btn" data-act="${f.rec?"structure":"rec"}" aria-label="${f.rec?"Parar e organizar com IA":"Começar a gravar"}">${ic(f.rec?"stop":"mic")}</button>
+    ${f.rec?`<div class="wave" aria-hidden="true">${Array.from({length:24},(_,k)=>`<i style="--h:${8+(k*37)%26}px;--d:${(k%6)*.12}s"></i>`).join("")}</div><p class="num">0:42</p>`:`<p>Você confere tudo antes de salvar.</p>`}
+  </section>
+  ${f.rec?`<button class="btn acc" style="margin-top:12px" data-act="structure">${ic("spark","s")} Parar e organizar com IA</button>`:""}
+  <button class="btn ghost" style="width:100%;margin-top:10px" data-act="regstep" data-v="manual">Prefiro preencher à mão</button>`;
+
+  if(r.step==="manual"){
+    const step=(k,label,inc)=>`
+      <div class="stepper"><p>${label}</p><div class="stepper-row"><span class="num">${d[k]}</span>
+      <span class="sbtns"><button class="sbtn" data-act="step" data-k="${k}" data-d="-${inc}" aria-label="Diminuir ${label.toLowerCase()}">${ic("minus")}</button><button class="sbtn" data-act="step" data-k="${k}" data-d="${inc}" aria-label="Aumentar ${label.toLowerCase()}">${ic("plus")}</button></span></div></div>`;
+    return head + `
+    <div class="steps">
+      ${step("dur","Duração, em min",15)}
+      ${step("rolls","Rolas",1)}
+      ${step("sub","Finalizei",1)}
+      ${step("tapped","Fui finalizado",1)}
+    </div>
+    <div class="form-card" style="margin-top:10px"><span class="lbl">Técnicas do mapa que você treinou</span>
+      <div class="chips">${TECHS.map(t=>`<button class="chip" data-act="tech" data-v="${t.n}" aria-pressed="${d.techs.includes(t.n)}">${t.n}</button>`).join("")}</div>
+    </div>
+    <div class="form-card"><span class="lbl">Intensidade</span>
+      <div class="intens" role="group" aria-label="Intensidade de 1 a 5">${[1,2,3,4,5].map(n=>`<button class="num" data-act="int" data-v="${n}" aria-pressed="${d.intensity===n}">${n}</button>`).join("")}</div>
+      <div class="intens-cap"><span>Leve, só drill</span><span>Pesado, ritmo de luta</span></div>
+    </div>
+    <div class="form-card"><label>Anotação
+      <textarea data-in="note" style="margin-top:10px" placeholder="O que você quer lembrar desse treino?">${esc(d.note)}</textarea></label>
+    </div>
+    <button class="btn acc" data-act="regstep" data-v="review">Revisar treino</button>`;
+  }
+
+  return head + `
+  ${d.src==="audio"?`<div class="ai-flag">${ic("spark","s")} Organizado pela IA a partir do seu áudio. Confira e corrija o que estiver errado.</div>`:""}
+  <div class="form-card">
+    <div class="log-head"><p>Hoje, 19:30</p><span class="gi-badge">${d.type}</span></div>
+    <div class="kv">
+      <div><span>Duração</span><b class="num">${d.dur} min</b></div>
+      <div><span>Rolas</span><b class="num">${d.rolls}</b></div>
+      <div><span>Finalizei</span><b class="num">${d.sub}</b></div>
+      <div><span>Fui finalizado</span><b class="num">${d.tapped}</b></div>
+    </div>
+  </div>
+  <div class="form-card"><span class="lbl">Técnicas e anotação</span>
+    <div class="tags">${d.techs.length?d.techs.map(t=>`<span class="tag">${esc(t)}</span>`).join(""):`<span class="tag">Nenhuma técnica marcada</span>`}</div>
+    ${d.note?`<p class="note">${esc(d.note)}</p>`:""}
+    ${d.note&&d.techs[0]?`<p class="hint" style="text-align:left;margin-top:10px">Ao confirmar, a anotação vira observação de ${esc(d.techs[0])} no seu mapa.</p>`:""}
+  </div>
+  ${d.transcript?`<div class="form-card"><span class="lbl">O que você disse</span><p class="transcript">“${esc(d.transcript)}”</p></div>`:""}
+  <div class="row-btns">
+    <button class="btn ghost" data-act="regstep" data-v="manual">${ic("pen","s")} Corrigir</button>
+    <button class="btn acc" data-act="save">Confirmar treino</button>
+  </div>`;
+}
+
+/* ---------- M2: mapa de técnicas ---------- */
+function mapa(f){
+  const cats = ["Todas","Posições","Saídas","Finalizações"];
   const q = S.techQuery.toLowerCase();
-  const list = TECHS.filter(t=>(S.techFilter==="Todas"||t[1]===S.techFilter)&&(!q||t[0].toLowerCase().includes(q)||t[2].toLowerCase().includes(q)));
-  const abbr = c => ({Passagem:"PAS",Finalização:"FIN",Raspagem:"RAS",Costas:"COS",Quedas:"QUE",Guarda:"GUA"})[c];
+  const list = TECHS.filter(t=>(S.techFilter==="Todas"||t.c===S.techFilter)&&(!q||t.n.toLowerCase().includes(q)||t.p.toLowerCase().includes(q)));
+  const abbr = {"Posições":"POS","Saídas":"SAÍ","Finalizações":"FIN"};
   return `
-  <div class="page-title"><h1>Técnicas</h1><button class="icon-btn" aria-label="Adicionar técnica">${ic("plus")}</button></div>
+  <div class="page-title"><h1>Mapa de técnicas</h1><button class="icon-btn" aria-label="Adicionar técnica">${ic("plus")}</button></div>
   <label class="search">${ic("search")}<span class="sr">Buscar técnica</span><input data-in="techQuery" value="${esc(S.techQuery)}" placeholder="Buscar técnica ou posição"></label>
   <div class="hscroll" role="group" aria-label="Filtrar por categoria">
-    ${cats.map(c=>{const n=c==="Todas"?TECHS.length:TECHS.filter(t=>t[1]===c).length;return `<button class="chip" data-act="techf" data-v="${c}" aria-pressed="${S.techFilter===c}">${c} <em>${n}</em></button>`}).join("")}
+    ${cats.map(c=>{const n=c==="Todas"?TECHS.length:TECHS.filter(t=>t.c===c).length;return `<button class="chip" data-act="techf" data-v="${c}" aria-pressed="${S.techFilter===c}">${c} <em>${n}</em></button>`}).join("")}
   </div>
   ${S.techFilter==="Todas"&&!q?`
-  <section class="focus" aria-label="Técnica em foco">
-    <small>Em foco esta semana</small>
-    <h3>Passagem toreando</h3>
-    <ol>
-      <li>Segure as duas calças na altura do joelho, cotovelos para dentro.</li>
-      <li>Empurre as pernas para um lado e dê o passo lateral para o outro.</li>
-      <li>Cole o peito no quadril antes que ele recomponha a guarda.</li>
-    </ol>
+  <section class="focus" aria-label="Seu game plan">
+    <small>Seu game plan</small>
+    <h3>Guarda fechada até as costas</h3>
+    <ol>${PLAN.map(([n,w])=>`<li><span><b>${n}</b>, ${w}.</span></li>`).join("")}</ol>
   </section>`:""}
   <div class="sec"><h2>Seu caderno</h2><span class="sr">${list.length} técnicas</span></div>
   ${list.length?list.map(t=>`
-    <button class="tech">
-      <span class="tech-ico" aria-hidden="true">${abbr(t[1])}</span>
-      <span class="tech-body"><h3>${t[0]}</h3><p>${t[2]}</p>
-        <span class="lvl" aria-label="Nível ${t[3]} de 4">${[1,2,3,4].map(k=>`<i class="${k<=t[3]?"on":""}"></i>`).join("")}</span></span>
-      <span class="st ${t[4]}">${ST[t[4]]}</span>
-    </button>`).join(""):`<p class="empty">Nenhuma técnica com esse nome. Toque no + para adicionar ao seu caderno.</p>`}`;
+    <button class="tech" data-act="open" data-v="${t.n}" aria-expanded="${f.open===t.n}">
+      <span class="tech-ico" aria-hidden="true">${abbr[t.c]}</span>
+      <span class="tech-body"><h3>${t.n}</h3><p>${t.p} · ${t.obs.length} ${t.obs.length===1?"observação":"observações"}</p></span>
+      <span class="st ${t.st}">${ST[t.st]}</span>
+    </button>
+    ${f.open===t.n?`<ul class="obs">${t.obs.length?t.obs.map(o=>`<li>${esc(o)}</li>`).join(""):`<li>Nenhuma observação ainda. Elas chegam do diário quando você confirma um treino com essa técnica.</li>`}</ul>`:""}`).join(""):`<p class="empty">Nenhuma técnica com esse nome. Toque no + para adicionar ao seu mapa.</p>`}`;
 }
 
-function registrar(){
-  const d=S.draft;
-  const types=["Gi","No-gi","Open mat","Competição"];
-  const techs=["Passagem toreando","Triângulo","Raspagem de gancho","Kimura","Armlock","Berimbolo","Single leg","Guarda X"];
-  const step=(k,label,unit,inc)=>`
-    <div class="stepper"><p>${label}</p><div class="stepper-row"><span class="num">${d[k]}<small>${unit}</small></span>
-    <span class="sbtns"><button class="sbtn" data-act="step" data-k="${k}" data-d="-${inc}" aria-label="Diminuir ${label.toLowerCase()}">${ic("minus")}</button><button class="sbtn" data-act="step" data-k="${k}" data-d="${inc}" aria-label="Aumentar ${label.toLowerCase()}">${ic("plus")}</button></span></div></div>`;
+/* ---------- M3: rumo à próxima faixa ---------- */
+function faixa(f){
+  const b = B(), m = monthsInGrau(), wk = weekCount(), idx = ORDER.indexOf(S.belt);
+  const vals = [9,10,8,12,13,10,11,12,14,12,13,S.monthSessions], ms = ["J","F","M","A","M","J","J","A","S","O","N","D"], max = Math.max(...vals);
+  const dom = TECHS.filter(t=>t.st==="d").length;
+  const req = (ok,title,sub,pct) => `<div class="req"><span class="ck ${ok?"ok":""}">${ic(ok?"check":"clock","s")}</span><div><h3>${title}</h3><p>${sub}</p>${pct!=null?`<div class="meter"><b style="width:${Math.min(100,pct)}%"></b></div>`:""}</div></div>`;
   return `
-  <div class="page-title"><button class="icon-btn" data-go="home" aria-label="Voltar">${ic("back")}</button><h1>Registrar treino</h1></div>
-  <div class="form-card"><span class="lbl">Tipo de treino</span>
-    <div class="seg" role="group" aria-label="Tipo de treino">${types.map(t=>`<button data-act="type" data-v="${t}" aria-pressed="${d.type===t}">${t}</button>`).join("")}</div>
-    <div class="when" style="margin-top:10px"><div>${ic("cal","s")} Hoje, 17 dez.</div><div>${ic("clock","s")} 19:30</div></div>
-  </div>
-  <div class="steps">
-    ${step("dur","Duração, em min","",15)}
-    ${step("rolls","Rolas","",1)}
-    ${step("sub","Finalizei","",1)}
-    ${step("tapped","Fui finalizado","",1)}
-  </div>
-  <div class="form-card" style="margin-top:10px"><span class="lbl">O que vocês treinaram</span>
-    <div class="chips">${techs.map(t=>`<button class="chip" data-act="tech" data-v="${t}" aria-pressed="${d.techs.includes(t)}">${t}</button>`).join("")}</div>
-  </div>
-  <div class="form-card"><span class="lbl">Intensidade</span>
-    <div class="intens" role="group" aria-label="Intensidade de 1 a 5">${[1,2,3,4,5].map(n=>`<button class="num" data-act="int" data-v="${n}" aria-pressed="${d.intensity===n}">${n}</button>`).join("")}</div>
-    <div class="intens-cap"><span>Leve, só drill</span><span>Pesado, ritmo de luta</span></div>
-  </div>
-  <div class="form-card"><label>Anotação
-    <textarea data-in="note" style="margin-top:10px" placeholder="O que você quer lembrar desse treino?">${esc(d.note)}</textarea></label>
-  </div>
-  <button class="btn acc" data-act="save">Salvar treino</button>`;
-}
+  <div class="page-title"><h1>Rumo à próxima faixa</h1></div>
+  <section class="belt-card" aria-label="Sua faixa">
+    <div class="belt-head">
+      <h2 class="rank">Faixa ${b.name.toLowerCase()}<small>${S.grau}º grau há ${tempo(m)}</small></h2>
+      <span class="since">desde ${gradTxt()}</span>
+    </div>
+    ${beltEl(false)}
+    <div class="belt-foot"><span class="of">Próxima etapa:</span><span class="big" style="font-size:20px">${nextLbl()}</span></div>
+  </section>
 
-function progresso(){
-  const vals=[620,700,540,820,910,660,780,880,960,840,930,S.minutes];
-  const ms=["J","F","M","A","M","J","J","A","S","O","N","D"];
-  const max=Math.max(...vals);
-  const subs=[["Triângulo",9],["Armlock",7],["Mata-leão",6],["Kimura",4],["Ezequiel",3]];
-  const idx=ORDER.indexOf(S.belt);
-  return `
-  <div class="page-title"><h1>Progresso</h1><button class="icon-btn" aria-label="Mais opções">${ic("more")}</button></div>
+  <div class="sec"><h2>Frequência pessoal</h2></div>
   <section class="hero-num">
-    <p>Tempo de tatame em dezembro</p>
-    <div class="num">${Math.floor(S.minutes/60)}<small>h</small> ${String(S.minutes%60).padStart(2,"0")}<small>min</small> <span class="delta">+19% que novembro</span></div>
-    <div class="bars" role="img" aria-label="Horas por mês em 2026, dezembro é o maior">
-      ${vals.map((v,k)=>`<div class="${k===11?"cur":""}"><b style="height:${Math.round(v/max*100)}%" data-v="${hm(v)}"></b><span>${ms[k]}</span></div>`).join("")}
+    <p>Treinos por mês em 2026, contados do seu diário</p>
+    <div class="num">${S.monthSessions}<small> em dezembro</small></div>
+    <div class="bars" role="img" aria-label="Treinos por mês em 2026">
+      ${vals.map((v,k)=>`<div class="${k===11?"cur":""}"><b style="height:${Math.round(v/max*100)}%" data-v="${v} treinos"></b><span>${ms[k]}</span></div>`).join("")}
     </div>
   </section>
-  <div class="balance">
-    <div><span class="num">29</span><p>finalizações aplicadas no mês</p></div>
-    <div><span class="num">11</span><p>vezes finalizado no mês</p></div>
+
+  <div class="sec"><h2>Requisitos para o ${nextLbl()}</h2></div>
+  <div class="subs">
+    ${req(S.done>=S.goal,"Frequência",`${S.done} de ${S.goal} treinos desde o último grau`,S.done/S.goal*100)}
+    ${req(m>=6,"Tempo mínimo no grau",`${tempo(m)} de 6 meses`,null)}
+    ${req(dom>=5,"Técnicas dominadas no mapa",`${dom} de 5 marcadas como dominadas`,dom/5*100)}
+    ${req(false,"Avaliação do professor","Feita na academia, no tempo do professor",null)}
   </div>
-  <div class="sec"><h2>Suas finalizações</h2></div>
-  <div class="subs">${subs.map(([n,v])=>`<div class="sub-row"><span>${n}</span><span class="trk"><b style="width:${v/9*100}%"></b></span><span class="num">${v}</span></div>`).join("")}</div>
+  <div class="callout">${ic("user","s")}<span>Sem promoção automática: o app mostra o caminho, mas quem decide a graduação é o seu professor.</span></div>
+
+  <div class="sec"><h2>Meta e lembretes</h2></div>
+  <div class="form-card">
+    <div class="set-row"><div><h3>Meta semanal</h3><p>${S.weekGoal} treinos por semana · ${wk} feitos nesta</p></div>
+      <span class="sbtns"><button class="sbtn" data-act="goal" data-d="-1" aria-label="Diminuir meta">${ic("minus")}</button><button class="sbtn" data-act="goal" data-d="1" aria-label="Aumentar meta">${ic("plus")}</button></span></div>
+    <div class="set-row"><div><h3>Lembretes de treino</h3><p>${S.reminders?"Seg, qua e sex às 18:00":"Desligados"}</p></div>
+      <button class="tgl" role="switch" aria-checked="${S.reminders}" data-act="rem" aria-label="Lembretes de treino"></button></div>
+  </div>
+
   <div class="sec"><h2>Sua jornada</h2></div>
   <div class="path">
     ${ORDER.map((k,i)=>{const bb=BELTS[k];if(i>idx+1)return"";const fut=i>idx;
@@ -562,27 +705,52 @@ function progresso(){
   </div>`;
 }
 
-const SCREENS = {home,agenda,registrar,tecnicas,progresso};
+/* ---------- onboarding do atleta ---------- */
+function onboarding(){
+  const years = Array.from({length:17},(_,k)=>2026-k);
+  return `
+  <div class="ob-hero">
+    <span class="brand-mark" aria-hidden="true" style="display:block"></span>
+    <h1>Vamos montar a sua faixa</h1>
+    <p>Três respostas e o app calcula seu tempo de faixa e o caminho até o próximo grau.</p>
+  </div>
+  <div class="form-card"><span class="lbl">Faixa atual</span>
+    <div class="ob-belts" role="group" aria-label="Faixa atual">${ORDER.map(k=>`<button class="ob-belt" data-act="ob-belt" data-v="${k}" aria-pressed="${S.belt===k}"><span class="path-sw" style="background:${BELTS[k].belt};--b:${BELTS[k].bar}"></span>Faixa ${BELTS[k].name.toLowerCase()}</button>`).join("")}</div>
+  </div>
+  <div class="form-card"><span class="lbl">Graus na faixa</span>
+    <div class="seg" role="group" aria-label="Graus">${[0,1,2,3,4].map(n=>`<button class="num" data-act="ob-grau" data-v="${n}" aria-pressed="${S.grau===n}">${n?n+"º":"Nenhum"}</button>`).join("")}</div>
+  </div>
+  <div class="form-card"><span class="lbl">Data da última graduação</span>
+    <div class="when">
+      <select data-in="gradM" aria-label="Mês">${MES_LONGO.map((n,k)=>`<option value="${k}" ${S.gradM===k?"selected":""}>${n}</option>`).join("")}</select>
+      <select data-in="gradY" aria-label="Ano">${years.map(y=>`<option ${S.gradY===y?"selected":""}>${y}</option>`).join("")}</select>
+    </div>
+    <p class="hint" style="text-align:left;margin-top:10px">A da faixa ou a do último grau, o que veio por último.</p>
+  </div>
+  <button class="btn acc" data-go="home">Começar</button>`;
+}
+
+const SCREENS = {home,diario,registrar,mapa,faixa,onboarding};
 
 /* ---------- motor ---------- */
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c])}
 const frames=[];
 function nav(f){
   const it=(k,icn,l)=>`<button data-go="${k}" ${f.screen===k?'aria-current="page"':""} aria-label="${l}">${ic(icn)}</button>`;
-  return `<nav class="nav" aria-label="Navegação">${it("home","home","Início")}${it("agenda","cal","Agenda")}
+  return `<nav class="nav" aria-label="Navegação">${it("home","home","Hoje")}${it("diario","list","Diário")}
     <button class="plus" data-go="registrar" ${f.screen==="registrar"?'aria-current="page"':""} aria-label="Registrar treino">${ic("plus")}</button>
-    ${it("tecnicas","book","Técnicas")}${it("progresso","chart","Progresso")}</nav>`;
+    ${it("mapa","map","Mapa de técnicas")}${it("faixa","belt","Rumo à próxima faixa")}</nav>`;
 }
 function render(f){
   const sc=f.el.querySelector(".scroll"), top=sc?sc.scrollTop:0;
   const active=document.activeElement, ain=active&&f.el.contains(active)&&active.dataset.in;
-  const caret=ain?active.selectionStart:null;
+  const caret=ain&&active.tagName!=="SELECT"?active.selectionStart:null;
   f.el.innerHTML=`<div class="status"><span class="num">18:10</span><span class="island"></span><span class="sig"><b></b></span></div>
-    <div class="scroll">${SCREENS[f.screen](f)}</div>${nav(f)}
+    <div class="scroll">${SCREENS[f.screen](f)}</div>${f.screen==="onboarding"?"":nav(f)}
     ${f.toast?`<div class="toast" role="status">${ic("check")}<span>${f.toast}</span></div>`:""}`;
   f.el.querySelector(".scroll").scrollTop=f.keepScroll?top:0;
   f.keepScroll=false; f.first=false;
-  if(ain){const n=f.el.querySelector(`[data-in="${ain}"]`);if(n){n.focus();try{n.setSelectionRange(caret,caret)}catch(e){}}}
+  if(ain){const n=f.el.querySelector(`[data-in="${ain}"]`);if(n){n.focus();if(caret!=null)try{n.setSelectionRange(caret,caret)}catch(e){}}}
 }
 function renderAll(keep){frames.forEach(f=>{f.keepScroll=keep;render(f)})}
 function theme(){
@@ -595,22 +763,37 @@ function theme(){
 
 function onClick(f,e){
   const t=e.target.closest("[data-go],[data-act]"); if(!t) return;
-  if(t.dataset.go){ f.screen=t.dataset.go; f.toast=null; render(f); return; }
-  const a=t.dataset.act, d=S.draft;
-  if(a==="checkin"){ S.checkedIn=!S.checkedIn; renderAll(true); return; }
-  if(a==="type"){ d.type=t.dataset.v; }
+  if(t.dataset.go){ f.screen=t.dataset.go; f.toast=null; if(f.screen==="registrar"){f.reg={step:"start"};f.rec=false} if(f.screen==="home") f.first=true; render(f); return; }
+  const a=t.dataset.act, v=t.dataset.v, d=S.draft;
+  if(a==="start"){ f.screen="registrar"; f.toast=null; f.rec=false; d.src=v; f.reg={step:v}; render(f); return; }
+  if(a==="regstep"){ f.reg.step=v; if(v==="audio"){f.rec=false; d.src="audio"} if(v==="manual"&&!d.transcript) d.src="manual"; render(f); return; }
+  if(a==="rec"){ f.rec=true; f.keepScroll=true; render(f); return; }
+  if(a==="structure"){
+    S.draft={...newDraft(), type:d.type, dur:75, rolls:5, sub:2, tapped:1, intensity:4, techs:["Guarda fechada","Triângulo"],
+      note:"Triângulo saiu quando angulei o quadril antes de fechar.", src:"audio",
+      transcript:"Aula de guarda fechada hoje, uns setenta e cinco minutos. Fiz cinco rolas, finalizei dois com triângulo e bati uma vez. O triângulo saiu quando angulei o quadril antes de fechar."};
+    f.rec=false; f.reg.step="review"; render(f); return;
+  }
+  if(a==="open"){ f.open=f.open===v?null:v; f.keepScroll=true; render(f); return; }
+  if(a==="type"){ d.type=v; }
   if(a==="step"){ const lim={dur:[15,240],rolls:[0,20],sub:[0,30],tapped:[0,30]}[t.dataset.k]; d[t.dataset.k]=Math.min(lim[1],Math.max(lim[0],d[t.dataset.k]+Number(t.dataset.d))); }
-  if(a==="tech"){ const v=t.dataset.v; d.techs=d.techs.includes(v)?d.techs.filter(x=>x!==v):[...d.techs,v]; }
-  if(a==="int"){ d.intensity=Number(t.dataset.v); }
-  if(a==="techf"){ S.techFilter=t.dataset.v; }
+  if(a==="tech"){ d.techs=d.techs.includes(v)?d.techs.filter(x=>x!==v):[...d.techs,v]; }
+  if(a==="int"){ d.intensity=Number(v); }
+  if(a==="techf"){ S.techFilter=v; }
+  if(a==="goal"){ S.weekGoal=Math.min(7,Math.max(1,S.weekGoal+Number(t.dataset.d))); }
+  if(a==="rem"){ S.reminders=!S.reminders; }
+  if(a==="ob-belt"){ S.belt=v; theme(); }
+  if(a==="ob-grau"){ S.grau=Number(v); }
   if(a==="save"){
-    S.done+=1; S.monthSessions+=1; S.minutes+=d.dur;
-    let msg;
-    if(S.done>=S.goal && S.grau<4){ S.grau+=1; S.done=0; msg=`Treino salvo. Você completou os treinos do ${S.grau}º grau; agora é com o professor.`; }
-    else msg=`Treino salvo. Faltam ${S.goal-S.done} treinos para o ${Math.min(S.grau+1,4)}º grau.`;
-    S.logs.unshift({when:"Hoje, 19:30", title:d.techs[0]?`${d.type}: ${d.techs[0].toLowerCase()}`:`Treino de ${d.type.toLowerCase()}`, type:d.type, dur:d.dur, rolls:d.rolls, sub:d.sub, note:d.note});
-    S.draft={...d, note:"", techs:[]};
-    frames.forEach(x=>{x.keepScroll=true; if(x!==f) render(x)});
+    // cada treino conta uma vez; sem promoção automática
+    S.done=Math.min(S.goal,S.done+1); S.monthSessions+=1; S.minutes+=d.dur;
+    const tech=TECHS.find(x=>x.n===d.techs[0]); if(tech&&d.note) tech.obs.unshift(d.note);
+    S.logs.unshift({day:TODAY,when:"Hoje, 19:30",type:d.type,dur:d.dur,rolls:d.rolls,sub:d.sub,techs:[...d.techs],note:d.note,src:d.src});
+    const msg=S.done>=S.goal
+      ? `Treino confirmado. Você cumpriu a frequência para o ${nextLbl()}; a graduação é decisão do professor.`
+      : `Treino confirmado e contado uma vez. Faltam ${S.goal-S.done} para o ${nextLbl()}.`;
+    S.draft=newDraft();
+    frames.forEach(x=>{x.keepScroll=true; x.reg={step:"start"}; x.rec=false; if(x!==f) render(x)});
     f.screen="home"; f.first=true; f.toast=msg; f.keepScroll=false; render(f);
     clearTimeout(f.tt); f.tt=setTimeout(()=>{f.toast=null;f.keepScroll=true;render(f)},3800);
     return;
@@ -620,16 +803,17 @@ function onClick(f,e){
 function onInput(f,e){
   const k=e.target.dataset.in; if(!k) return;
   if(k==="note"){ S.draft.note=e.target.value; return; }
+  if(k==="gradM"||k==="gradY"){ S[k]=Number(e.target.value); renderAll(true); return; }
   S[k]=e.target.value; f.keepScroll=true; render(f);
 }
 
-const START=[["home","Início"],["registrar","Registrar treino"],["tecnicas","Caderno de técnicas"],["progresso","Progresso"]];
+const START=[["home","Hoje · hub de ações"],["registrar","M1 · Diário de treino"],["mapa","M2 · Mapa de técnicas"],["faixa","M3 · Rumo à próxima faixa"],["onboarding","Onboarding do atleta"]];
 const stage=document.getElementById("stage");
 START.forEach(([s,cap],i)=>{
   const w=document.createElement("div"); w.className="frame-wrap";
   w.innerHTML=`<p class="frame-cap">${cap}</p><div class="phone"><div class="screen"></div></div>`;
   stage.appendChild(w);
-  const f={el:w.querySelector(".screen"),screen:s,first:i===0};
+  const f={el:w.querySelector(".screen"),screen:s,first:i===0,reg:{step:"start"},rec:false,open:null};
   f.el.addEventListener("click",e=>onClick(f,e));
   f.el.addEventListener("input",e=>onInput(f,e));
   frames.push(f);
