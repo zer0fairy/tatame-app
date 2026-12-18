@@ -1102,7 +1102,32 @@ async function enter(user){
 }
 
 /* ---------- M1: áudio → texto (navegador) → campos (IA) ---------- */
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+// No app Android (Capacitor), a fala vai para o reconhecedor nativo do celular,
+// embrulhado com a mesma interface do SpeechRecognition do navegador.
+const CapSR=window.Capacitor?.isNativePlatform?.()?window.Capacitor.Plugins?.SpeechRecognition:null;
+const srRes=(t,fin)=>{const a=[{transcript:t}]; a.isFinal=fin; return {resultIndex:0,results:[a]}};
+class NativeSR{
+  start(){
+    let seg="", ended=false;
+    const end=()=>{ if(ended) return; ended=true; if(seg) this.onresult?.(srRes(seg,true)); seg=""; this.onend?.(); };
+    (async()=>{
+      const perm=await CapSR.requestPermissions();
+      if(perm.speechRecognition!=="granted"){ ended=true; this.onerror?.({error:"not-allowed"}); return; }
+      await CapSR.removeAllListeners();
+      await CapSR.addListener("partialResults",d=>{ seg=d.matches?.[0]||""; this.onresult?.(srRes(seg,false)); });
+      await CapSR.addListener("listeningState",d=>{ if(d.status==="stopped") end(); });
+      NativeSR.fails=0;
+      await CapSR.start({language:"pt-BR",partialResults:true,popup:false});
+    })().catch(()=>{ // silêncio ou "no match": encerra o trecho e o gravador retoma
+      if(++NativeSR.fails>6){ ended=true; this.onerror?.({error:"network"}); return; }
+      setTimeout(end,300);
+    });
+  }
+  stop(){ CapSR.stop().catch(()=>{}); }
+  abort(){ this.onresult=this.onend=this.onerror=null; CapSR.stop().catch(()=>{}); CapSR.removeAllListeners().catch(()=>{}); }
+}
+NativeSR.fails=0;
+const SR=CapSR?NativeSR:(window.SpeechRecognition||window.webkitSpeechRecognition);
 const REC={sr:null,f:null,final:"",interim:"",secs:0,timer:null,on:false,done:null};
 const mmss=n=>`${Math.floor(n/60)}:${String(n%60).padStart(2,"0")}`;
 const recText=()=>(REC.final+" "+REC.interim).replace(/\s+/g," ").trim();
