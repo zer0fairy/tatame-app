@@ -345,7 +345,7 @@ textarea::placeholder{color:var(--ink-3)}
 .kv b{font-size:18px;font-weight:750}
 .transcript{font-size:14px;line-height:1.5;color:var(--ink-2);font-style:italic}
 .tech[aria-expanded="true"]{border-radius:var(--r-m) var(--r-m) 0 0;margin-bottom:0}
-.obs{background:var(--card);border-radius:0 0 var(--r-m) var(--r-m);padding:0 14px 10px 68px;margin-bottom:8px;list-style:none}
+.obs{background:var(--card);border-radius:0 0 var(--r-m) var(--r-m);margin-bottom:8px}
 .obs li{font-size:13.5px;line-height:1.45;color:var(--ink-2);padding:8px 0;border-top:1px solid var(--line)}
 .req{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
 .req:first-child{padding-top:0}.req:last-child{border:0;padding-bottom:0}
@@ -378,6 +378,25 @@ select{width:100%;height:44px;border:0;border-radius:12px;background:var(--mat);
 .linkbtn{display:block;margin:16px auto 0;font-size:14px;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px}
 .btn[disabled]{opacity:.6;cursor:default}
 .cols{display:flex;flex-direction:column}
+.obs{padding:0 14px 14px}
+.obs ul{list-style:none}
+.obs li{padding-left:54px}
+.tech-acts{display:flex;flex-direction:column;gap:10px;margin-top:4px;padding-top:12px;border-top:1px solid var(--line)}
+.tech-btns{display:flex;gap:18px;padding-left:4px}
+.lnk{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;color:var(--ink-2)}
+.lnk.danger{color:var(--red)}
+.tech-form .field,.plan-ed .field{background:var(--mat)}
+.tech-form .seg button{padding:0 4px;font-size:12.5px}
+.focus-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.focus-edit{display:inline-flex;gap:6px;align-items:center;font-size:13px;font-weight:600;color:rgba(255,255,255,.85);padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.1)}
+.plan-ed{margin-top:16px}
+.pl-row{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:10px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}
+.pl-n{width:24px;height:24px;border-radius:50%;background:var(--mat);display:grid;place-items:center;font-size:12px;font-weight:700;margin-top:10px}
+.pl-f{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field.sm{height:40px;font-size:14px;border-radius:12px}
+.pl-b{display:flex;flex-direction:column;gap:4px;margin-top:4px}
+.sbtn[disabled]{opacity:.35;cursor:default}
+.plan-ed .chip{margin-top:10px}
 .cols.rev>div:last-child{order:-1}
 
 /* ---------- versão desktop ---------- */
@@ -506,6 +525,8 @@ const I = {
   map:'<path d="M9 4 3 6.5V20l6-2.5 6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/>',
   belt:'<rect x="3" y="9" width="18" height="6" rx="1.5"/><path d="M14 9v6M17 9v6"/>',
   lock:'<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>',
+  up:'<path d="m6 14 6-6 6 6"/>',
+  x:'<path d="M6 6l12 12M18 6 6 18"/>',
   alert:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5.5M12 16.5v.01"/>'
 };
 const ic = (n,c="") => `<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
@@ -746,35 +767,77 @@ function registrar(f){
 }
 
 /* ---------- M2: mapa de técnicas ---------- */
+const TIPO_OPTS=[["posicao","Posições"],["fuga","Saídas"],["finalizacao","Finalizações"],["outro","Outras"]];
+const ST_OPTS=[["estudando","Aprendendo"],["praticando","Treinando"],["dominada","Dominada"]];
+const curPlan=()=>(S.perfil.game_plan&&S.perfil.game_plan.length)?S.perfil.game_plan:DEFAULT_PLAN;
+function techForm(f){
+  const t=f.techForm, seg=(act,opts,cur,lbl)=>`<div class="seg" role="group" aria-label="${lbl}">${opts.map(([k,l])=>`<button data-act="${act}" data-v="${k}" aria-pressed="${cur===k}">${l}</button>`).join("")}</div>`;
+  return `<div class="form-card tech-form">
+    <span class="lbl">${t.id?"Editar técnica":"Nova técnica"}</span>
+    <input class="field" data-in="tf-nome" value="${esc(t.nome)}" placeholder="Nome, ex.: Raspagem de gancho" aria-label="Nome da técnica" maxlength="80">
+    <span class="lbl" style="margin-top:14px">Categoria</span>
+    ${seg("tf-tipo",TIPO_OPTS,t.tipo,"Categoria")}
+    <input class="field" data-in="tf-pos" value="${esc(t.de_posicao||"")}" placeholder="De onde parte, ex.: Meia-guarda por baixo" aria-label="Posição de partida" maxlength="80" style="margin-top:10px">
+    <span class="lbl" style="margin-top:14px">Status</span>
+    ${seg("tf-st",ST_OPTS,t.status,"Status")}
+    <div class="row-btns" style="margin-top:14px"><button class="btn ghost" data-act="tf-cancel">Cancelar</button><button class="btn acc" data-act="tf-save" ${S.busy?"disabled":""}>${S.busy?"Salvando…":"Salvar técnica"}</button></div>
+  </div>`;
+}
+function planEditor(f){
+  const names=[...new Set([...S.tecnicas.map(t=>t.nome),...f.planEdit.map(p=>p[0]).filter(Boolean)])];
+  return `<section class="form-card plan-ed" aria-label="Editar game plan">
+    <span class="lbl">Editar game plan</span>
+    <p class="hint" style="text-align:left;margin:-4px 0 6px">A sequência do seu jogo: qual técnica e quando usar.</p>
+    ${f.planEdit.map(([n,w],k)=>`<div class="pl-row">
+      <span class="pl-n num">${k+1}</span>
+      <div class="pl-f">
+        <select data-in="pl-n" data-i="${k}" aria-label="Técnica do passo ${k+1}">${names.map(x=>`<option ${x===n?"selected":""}>${esc(x)}</option>`).join("")}</select>
+        <input class="field sm" data-in="pl-w" data-i="${k}" value="${esc(w)}" placeholder="Quando usar" aria-label="Quando usar o passo ${k+1}" maxlength="120">
+      </div>
+      <div class="pl-b"><button class="sbtn" data-act="pl-up" data-i="${k}" aria-label="Subir o passo ${k+1}" ${k?"":"disabled"}>${ic("up")}</button><button class="sbtn" data-act="pl-del" data-i="${k}" aria-label="Remover o passo ${k+1}">${ic("x")}</button></div>
+    </div>`).join("")}
+    <button class="chip" data-act="pl-add">${ic("plus","s")} Adicionar passo</button>
+    <div class="row-btns" style="margin-top:14px"><button class="btn ghost" data-act="pl-cancel">Cancelar</button><button class="btn acc" data-act="pl-save" ${S.busy?"disabled":""}>${S.busy?"Salvando…":"Salvar game plan"}</button></div>
+  </section>`;
+}
 function mapa(f){
   const cats=["Todas","Posições","Saídas","Finalizações"];
   if(S.tecnicas.some(t=>catOf(t)==="Outras")) cats.push("Outras");
   const q=S.techQuery.toLowerCase();
   const list=S.tecnicas.filter(t=>(S.techFilter==="Todas"||catOf(t)===S.techFilter)&&(!q||t.nome.toLowerCase().includes(q)||(t.de_posicao||"").toLowerCase().includes(q)));
-  const plan=(S.perfil.game_plan&&S.perfil.game_plan.length)?S.perfil.game_plan:DEFAULT_PLAN;
-  const caderno=list.length?list.map(t=>{const st=STV[t.status]||"a";return `
+  const plan=curPlan();
+  const caderno=list.length?list.map(t=>{
+    if(f.techForm&&f.techForm.id===t.id) return techForm(f);
+    const st=STV[t.status]||"a";return `
     <button class="tech" data-act="open" data-v="${esc(t.id)}" aria-expanded="${f.open===t.id}">
       <span class="tech-ico" aria-hidden="true">${ABBR[catOf(t)]}</span>
       <span class="tech-body"><h3>${esc(t.nome)}</h3><p>${t.de_posicao?esc(t.de_posicao)+" · ":""}${t.obs.length} ${t.obs.length===1?"observação":"observações"}</p></span>
       <span class="st ${st}">${ST[st]}</span>
     </button>
-    ${f.open===t.id?`<ul class="obs">${t.obs.length?t.obs.map(o=>`<li>${esc(o)}</li>`).join(""):`<li>Nenhuma observação ainda. Elas chegam do diário quando você confirma um treino com essa técnica.</li>`}</ul>`:""}`}).join(""):`<p class="empty">Nenhuma técnica encontrada.</p>`;
+    ${f.open===t.id?`<div class="obs">
+      <ul>${t.obs.length?t.obs.map(o=>`<li>${esc(o)}</li>`).join(""):`<li>Nenhuma observação ainda. Elas chegam do diário quando você confirma um treino com essa técnica.</li>`}</ul>
+      <div class="tech-acts">
+        <div class="seg" role="group" aria-label="Status de ${esc(t.nome)}">${ST_OPTS.map(([k,l])=>`<button data-act="tstatus" data-id="${esc(t.id)}" data-v="${k}" aria-pressed="${t.status===k}">${l}</button>`).join("")}</div>
+        <div class="tech-btns"><button class="lnk" data-act="tedit" data-v="${esc(t.id)}">${ic("pen","s")} Editar</button><button class="lnk danger" data-act="tdel" data-v="${esc(t.id)}">${ic("x","s")} Excluir</button></div>
+      </div>
+    </div>`:""}`}).join(""):`<p class="empty">Nenhuma técnica encontrada. Toque no + para adicionar.</p>`;
   const showPlan=S.techFilter==="Todas"&&!q;
   return `
-  <div class="page-title"><h1>Mapa de técnicas</h1></div>
+  <div class="page-title"><h1>Mapa de técnicas</h1><button class="icon-btn" data-act="tf-new" aria-label="Adicionar técnica">${ic("plus")}</button></div>
   <label class="search">${ic("search")}<span class="sr">Buscar técnica</span><input data-in="techQuery" value="${esc(S.techQuery)}" placeholder="Buscar técnica ou posição"></label>
   <div class="hscroll" role="group" aria-label="Filtrar por categoria">
     ${cats.map(c=>{const n=c==="Todas"?S.tecnicas.length:S.tecnicas.filter(t=>catOf(t)===c).length;return `<button class="chip" data-act="techf" data-v="${c}" aria-pressed="${S.techFilter===c}">${c} <em>${n}</em></button>`}).join("")}
   </div>
   <div class="cols rev"><div>
     <div class="sec"><h2>Seu caderno</h2><span class="sr">${list.length} técnicas</span></div>
+    ${f.techForm&&!f.techForm.id?techForm(f):""}
     ${caderno}
   </div><div>
-    ${showPlan?`<section class="focus" aria-label="Seu game plan">
-      <small>Seu game plan</small>
+    ${showPlan?(f.planEdit?planEditor(f):`<section class="focus" aria-label="Seu game plan">
+      <div class="focus-head"><small>Seu game plan</small><button class="focus-edit" data-act="plan-edit">${ic("pen","s")} Editar</button></div>
       <h3>Do início ao fim da luta</h3>
-      <ol>${plan.map(([n,w])=>`<li><span><b>${esc(n)}</b>, ${esc(w)}.</span></li>`).join("")}</ol>
-    </section>`:""}
+      <ol>${plan.map(([n,w])=>`<li><span><b>${esc(n)}</b>${w?`, ${esc(w)}`:""}.</span></li>`).join("")}</ol>
+    </section>`):""}
   </div></div>`;
 }
 
@@ -914,6 +977,27 @@ async function saveTreino(d){
   if(rows.length){ const r=await sb.from("tatame_observacoes").insert(rows); if(r.error) throw r.error; }
   await load();
 }
+async function saveTech(tf){
+  const row={nome:tf.nome,tipo:tf.tipo,de_posicao:tf.de_posicao,status:tf.status};
+  const old=tf.id?S.tecnicas.find(x=>x.id===tf.id):null, oldName=old?.nome;
+  if(S.demo){
+    if(old){ Object.assign(old,row); S.treinos.forEach(t=>{t.techs=t.techs.map(n=>n===oldName?row.nome:n)}); }
+    else S.tecnicas.push({id:crypto.randomUUID(),...row,obs:[]});
+  }else{
+    const r=old?await sb.from("tatame_tecnicas").update(row).eq("id",tf.id):await sb.from("tatame_tecnicas").insert({...row,user_id:S.user.id});
+    if(r.error) throw (r.error.code==="23505"?new Error("já existe uma técnica com esse nome"):r.error);
+  }
+  // renomeou: o game plan acompanha
+  const pl=S.perfil.game_plan||[];
+  if(old&&oldName!==row.nome&&pl.some(p=>p[0]===oldName)) await savePerfil({game_plan:pl.map(p=>p[0]===oldName?[row.nome,p[1]]:p)});
+  if(!S.demo) await load();
+}
+async function delTech(tc){
+  if(S.demo){ S.tecnicas=S.tecnicas.filter(x=>x.id!==tc.id); S.treinos.forEach(t=>{t.techs=t.techs.filter(n=>n!==tc.nome)}); return; }
+  const r=await sb.from("tatame_tecnicas").delete().eq("id",tc.id);
+  if(r.error) throw r.error;
+  await load();
+}
 function loadDemo(){
   const now=new Date(), grad=new Date(now.getFullYear(),now.getMonth()-21,10);
   S.perfil={...blankPerfil("demo"),faixa:"roxa",graus:2,ultima_promocao:`${grad.getFullYear()}-${pad(grad.getMonth()+1)}-10`,req_aulas:60,req_dias:180,
@@ -1045,6 +1129,47 @@ async function onClick(f,e){
   }
   if(a==="open"){ f.open=f.open===v?null:v; f.keepScroll=true; render(f); return; }
 
+  /* M2: editar o mapa */
+  const kr=()=>{f.keepScroll=true; render(f);};
+  if(a==="tf-new"){ const byCat={"Posições":"posicao","Saídas":"fuga","Finalizações":"finalizacao","Outras":"outro"};
+    f.techForm={nome:"",tipo:byCat[S.techFilter]||"posicao",de_posicao:"",status:"estudando"}; f.open=null; kr();
+    f.el.querySelector('[data-in="tf-nome"]')?.focus(); return; }
+  if(a==="tf-tipo"){ f.techForm.tipo=v; kr(); return; }
+  if(a==="tf-st"){ f.techForm.status=v; kr(); return; }
+  if(a==="tf-cancel"){ f.techForm=null; kr(); return; }
+  if(a==="tedit"){ const tc=S.tecnicas.find(x=>x.id===v); f.techForm={id:tc.id,nome:tc.nome,tipo:tc.tipo,de_posicao:tc.de_posicao||"",status:tc.status}; kr(); return; }
+  if(a==="tf-save"){
+    const tf=f.techForm, nome=tf.nome.trim();
+    if(!nome){ toast(f,"Dê um nome para a técnica.",true); return; }
+    if(S.tecnicas.some(x=>x.nome.toLowerCase()===nome.toLowerCase()&&x.id!==tf.id)){ toast(f,"Já existe uma técnica com esse nome no mapa.",true); return; }
+    S.busy=true; kr();
+    try{ await saveTech({...tf,nome,de_posicao:tf.de_posicao.trim()||null}); }catch(err){ S.busy=false; toast(f,errMsg(err),true); return; }
+    S.busy=false; f.techForm=null; frames.forEach(o=>o.keepScroll=true); renderAll(true); toast(f,tf.id?"Técnica atualizada.":"Técnica adicionada ao mapa."); return;
+  }
+  if(a==="tstatus"){
+    const tc=S.tecnicas.find(x=>x.id===t.dataset.id); if(!tc||tc.status===v) return;
+    try{ await saveTech({...tc,status:v}); }catch(err){ toast(f,errMsg(err),true); return; }
+    renderAll(true); return;
+  }
+  if(a==="tdel"){
+    const tc=S.tecnicas.find(x=>x.id===v);
+    if(!confirm(`Excluir "${tc.nome}" do mapa? As observações dela também serão apagadas. Os treinos do diário continuam.`)) return;
+    try{ await delTech(tc); }catch(err){ toast(f,errMsg(err),true); return; }
+    f.open=null; renderAll(true); toast(f,"Técnica excluída do mapa."); return;
+  }
+  if(a==="plan-edit"){ f.planEdit=curPlan().map(p=>[...p]); kr(); return; }
+  if(a==="pl-add"){ f.planEdit.push([S.tecnicas[0]?.nome||"",""]); kr(); return; }
+  if(a==="pl-up"){ const i=+t.dataset.i; [f.planEdit[i-1],f.planEdit[i]]=[f.planEdit[i],f.planEdit[i-1]]; kr(); return; }
+  if(a==="pl-del"){ f.planEdit.splice(+t.dataset.i,1); kr(); return; }
+  if(a==="pl-cancel"){ f.planEdit=null; kr(); return; }
+  if(a==="pl-save"){
+    const rows=f.planEdit.filter(p=>p[0]).map(([n,w])=>[n,w.trim()]);
+    if(!rows.length){ toast(f,"O game plan precisa de pelo menos um passo.",true); return; }
+    S.busy=true; kr();
+    try{ await savePerfil({game_plan:rows}); }catch(err){ S.busy=false; toast(f,errMsg(err),true); return; }
+    S.busy=false; f.planEdit=null; renderAll(true); toast(f,"Game plan salvo."); return;
+  }
+
   /* M3 e onboarding: gravam no perfil */
   try{
     if(a==="goal"){ await savePerfil({meta_semanal:Math.min(14,Math.max(1,(S.perfil.meta_semanal||3)+Number(t.dataset.d)))}); }
@@ -1070,6 +1195,9 @@ async function onClick(f,e){
 function onInput(f,e){
   const k=e.target.dataset.in; if(!k) return;
   if(k==="note"){ S.draft.note=e.target.value; return; }
+  if(k==="tf-nome"&&f.techForm){ f.techForm.nome=e.target.value; return; }
+  if(k==="tf-pos"&&f.techForm){ f.techForm.de_posicao=e.target.value; return; }
+  if((k==="pl-n"||k==="pl-w")&&f.planEdit){ f.planEdit[+e.target.dataset.i][k==="pl-n"?0:1]=e.target.value; return; }
   if(k==="email"||k==="code"){ S[k]=e.target.value; return; }
   if(k==="gradM"||k==="gradY"){ S.ob={...obDate(),[k==="gradM"?"m":"y"]:Number(e.target.value)}; return; }
   S[k]=e.target.value; f.keepScroll=true; render(f);
