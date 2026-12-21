@@ -54,6 +54,15 @@ textarea.field{min-height:84px;resize:vertical}label{display:block;font-size:13p
 .day{margin-top:22px}.day h3{font-size:14px;font-weight:750;color:var(--ink2);display:flex;gap:9px;align-items:center}
 .day h3 .dm{font-weight:600;color:var(--ink3)}.day.hoje h3{color:var(--gt)}.day .dot{width:8px;height:8px;border-radius:50%;background:var(--g);box-shadow:0 0 0 4px color-mix(in srgb,var(--g) 25%,transparent)}
 .day .add{margin-left:auto;width:32px;height:32px;border-radius:11px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;color:var(--ink2)}.day .add .i{width:17px;height:17px}
+.dias{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:14px}
+.dd{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 0 8px;border-radius:16px;background:var(--card);border:1px solid var(--line);color:var(--ink);transition:transform .12s,background .15s}
+.dd small{font-size:11.5px;font-weight:700;color:var(--ink3)}.dd b{font-size:18px;font-weight:780}.dd:active{transform:scale(.95)}
+.dd.hoje b{color:var(--gt)}.dd[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.dd[aria-pressed=true] small{color:inherit;opacity:.7}.dd[aria-pressed=true].hoje b{color:inherit}
+.pts{display:flex;gap:3px;height:6px;margin-top:3px}.pts i{width:6px;height:6px;border-radius:50%;background:var(--g)}.pts i.vz{background:none;box-shadow:inset 0 0 0 1.5px var(--ink3)}.dd[aria-pressed=true] .pts i.vz{box-shadow:inset 0 0 0 1.5px currentColor}
+.slot{display:block;width:100%;text-align:left;border:1.5px dashed var(--ink3);border-radius:18px;padding:13px 16px;margin-top:9px;position:relative}.slot b{font-size:16px;font-weight:740}.slot small{display:block;color:var(--ink2);font-size:13px;margin-top:2px}
+.slot span{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:13px;font-weight:700;color:var(--gt)}
+.stk{position:sticky;bottom:-10px;padding:14px 0 4px;background:linear-gradient(transparent,var(--card) 28%)}
+.tog{display:flex;gap:6px;margin-top:8px}.tog button{flex:1;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card2);font-weight:700;font-size:13px;color:var(--ink2)}.tog button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .aula{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px 15px;margin-top:9px;box-shadow:var(--sh);transition:transform .12s}.aula:active{transform:scale(.985)}
 .aula b{font-size:17px;font-weight:760;font-variation-settings:"wdth" 106;display:block;letter-spacing:-.01em}.aula small{color:var(--ink2);font-size:13px;display:block;margin-top:3px}
 .strip{display:flex;gap:3px;height:9px;margin-top:12px}.strip i{display:block;border-radius:4px;background:var(--c,var(--b-outro));min-width:4px}
@@ -129,7 +138,35 @@ const BLOCOS={aquecimento:"Aquecimento",tecnica:"Técnica",drill:"Drill",sparrin
 const MODELO=[["aquecimento",10],["tecnica",20],["drill",15],["sparring",10],["calma",5]];
 const TEC_TIPOS={posicao:"Posição",entrada:"Entrada",passagem:"Passagem",raspagem:"Raspagem",fuga:"Fuga",controle:"Controle",finalizacao:"Finalização",recuperacao:"Recuperação",outro:"Outro"};
 const NIVEIS={todos:"Todos os níveis",iniciante:"Iniciante",intermediario:"Intermediário",avancado:"Avançado",kids:"Kids"};
-const BASICAS=[["Guarda fechada","posicao"],["Montada","posicao"],["Meia-guarda","posicao"],["Costas com cinto","posicao"],["Passagem de guarda","passagem"],["Raspagem de gancho","raspagem"],["Saída da montada (upa)","fuga"],["Fuga das costas","fuga"],["Triângulo","finalizacao"],["Armlock da montada","finalizacao"],["Kimura","finalizacao"],["Mata-leão","finalizacao"]];
+/* catálogo de técnicas: [nome, tipo, de_posicao] */
+const CATALOGO=[
+["Guarda fechada","posicao","Por baixo"],["Guarda aberta","posicao","Por baixo"],["Meia-guarda","posicao","Por baixo"],["Meia-guarda profunda","posicao","Por baixo"],["Meia-guarda Z","posicao","Por baixo"],
+["Guarda borboleta","posicao","Por baixo, sentado"],["Guarda De La Riva","posicao","Por baixo"],["Guarda aranha","posicao","Por baixo"],["Guarda laço (lasso)","posicao","Por baixo"],["Guarda X","posicao","Por baixo"],
+["Single leg X","posicao","Por baixo"],["Guarda 50/50","posicao","Pernas entrelaçadas"],["Guarda de lapela","posicao","Por baixo"],["Guarda rubber","posicao","Por baixo"],
+["Montada","posicao","Por cima"],["Montada alta","posicao","Por cima"],["Montada técnica","posicao","Por cima"],["Cem-quilos","posicao","Por cima"],["Joelho na barriga","posicao","Por cima"],
+["Norte-sul","posicao","Por cima"],["Kesa-gatame","posicao","Por cima"],["Costas com cinto","posicao","Ganchos e pegada cruzada"],["Costas com ganchos","posicao","Por trás"],["Tartaruga","posicao","Defensiva"],
+["Single leg","entrada","Em pé"],["Double leg","entrada","Em pé"],["Baiana","entrada","Em pé"],["Arm drag","entrada","Em pé"],["Puxada de guarda","entrada","Em pé"],["Puxada sentada","entrada","Em pé"],
+["Osoto gari","entrada","Em pé"],["Ouchi gari","entrada","Em pé"],["Kouchi gari","entrada","Em pé"],["Seoi nage","entrada","Em pé"],["Uchi mata","entrada","Em pé"],["Harai goshi","entrada","Em pé"],["Tomoe nage","entrada","Em pé"],["Ankle pick","entrada","Em pé"],
+["Passagem toreada","passagem","Guarda aberta"],["Passagem de joelho (knee slice)","passagem","Meia-guarda e guarda aberta"],["Passagem em X","passagem","Guarda aberta"],["Over-under","passagem","Guarda aberta"],["Passagem de pressão (smash pass)","passagem","Meia-guarda"],
+["Passagem long step","passagem","Guarda aberta"],["Leg drag","passagem","Guarda aberta"],["Passagem por cima das pernas (stack)","passagem","Guarda fechada e aberta"],["Passagem de meia-guarda com underhook","passagem","Meia-guarda"],
+["Abertura de guarda fechada em pé","passagem","Guarda fechada"],["Abertura de guarda fechada de joelhos","passagem","Guarda fechada"],["Passagem de De La Riva","passagem","De La Riva"],["Passagem de guarda borboleta","passagem","Borboleta"],
+["Raspagem de tesoura","raspagem","Guarda fechada"],["Raspagem de gancho","raspagem","Guarda aberta"],["Raspagem de flor (pêndulo)","raspagem","Guarda fechada"],["Raspagem de elevador","raspagem","Guarda borboleta"],["Raspagem de sentada (sit-up)","raspagem","Guarda fechada"],
+["Raspagem de meia-guarda","raspagem","Meia-guarda"],["Raspagem tripé","raspagem","Guarda aberta"],["Raspagem De La Riva","raspagem","De La Riva"],["Raspagem de guarda X","raspagem","Guarda X"],["Raspagem de balão","raspagem","Guarda aberta"],
+["Raspagem de lapela","raspagem","Guarda de lapela"],["Raspagem de garçom (waiter)","raspagem","Meia-guarda"],["Raspagem de joelho para dentro","raspagem","Guarda fechada"],["Berimbolo","raspagem","De La Riva"],["Raspagem old school","raspagem","Meia-guarda"],
+["Saída da montada (upa)","fuga","Montada, por baixo"],["Saída da montada (cotovelo e joelho)","fuga","Montada, por baixo"],["Saída da montada alta","fuga","Montada, por baixo"],["Saída do cem-quilos","fuga","Cem-quilos, por baixo"],["Saída do joelho na barriga","fuga","Joelho na barriga"],
+["Saída do norte-sul","fuga","Norte-sul, por baixo"],["Fuga das costas","fuga","Costas, por baixo"],["Fuga do mata-leão","fuga","Costas, por baixo"],["Fuga do armlock","fuga","Armlock"],["Fuga da kimura","fuga","Kimura"],["Fuga da guilhotina","fuga","Guilhotina"],
+["Fuga da omoplata","fuga","Omoplata"],["Fuga do triângulo","fuga","Triângulo"],["Fuga da chave de pé","fuga","Chave de pé"],["Fuga da tartaruga","fuga","Tartaruga"],
+["Controle de gola","controle","Pegada"],["Controle de manga","controle","Pegada"],["Pegada cruzada","controle","Pegada"],["Underhook","controle","Meia-guarda e em pé"],["Whizzer","controle","Defesa de underhook"],
+["Quebra de postura","controle","Guarda fechada"],["Clinch","controle","Em pé"],["Controle de cabeça","controle","Por cima"],["Controle de quadril","controle","Por cima"],["Pegada de calça","controle","Pegada"],
+["Recuperação de guarda (camarão)","recuperacao","Cem-quilos e passagem"],["Recuperação com frame","recuperacao","Passagem"],["Recuperação de meia-guarda","recuperacao","Passagem"],["Inversão (granby)","recuperacao","Tartaruga e passagem"],["Levantada técnica","recuperacao","Em pé"],
+["Armlock da guarda fechada","finalizacao","Guarda fechada"],["Armlock da montada","finalizacao","Montada"],["Armlock das costas","finalizacao","Costas"],["Triângulo","finalizacao","Guarda fechada"],["Triângulo de braço (arm-triangle)","finalizacao","Cem-quilos e montada"],
+["Kimura","finalizacao","Guarda fechada e meia-guarda"],["Americana","finalizacao","Cem-quilos e montada"],["Omoplata","finalizacao","Guarda aberta"],["Baratoplata","finalizacao","Guarda aberta"],["Mata-leão","finalizacao","Costas"],
+["Mata-leão com ganchos","finalizacao","Costas"],["Guilhotina","finalizacao","Em pé e guarda"],["Guilhotina de pé","finalizacao","Em pé"],["Estrangulamento de gola cruzada","finalizacao","Guarda fechada"],["Estrangulamento ezequiel","finalizacao","Montada e guarda"],
+["Arco e flecha (bow and arrow)","finalizacao","Costas"],["Estrangulamento relógio","finalizacao","Tartaruga"],["Loop choke","finalizacao","Guarda e em pé"],["D'Arce","finalizacao","Cem-quilos"],["Anaconda","finalizacao","Tartaruga"],
+["Chave de pé reta","finalizacao","Pernas"],["Chave de calcanhar","finalizacao","Pernas"],["Chave de joelho","finalizacao","Pernas"],["Chave de panturrilha","finalizacao","Pernas"],["Chave de mão (wrist lock)","finalizacao","Guarda e montada"],["Toe hold","finalizacao","Pernas"],["Paper cutter","finalizacao","Cem-quilos"],["Estrangulamento de lapela","finalizacao","Costas e guarda"]
+];
+const TEC_PL={posicao:"Posições",entrada:"Entradas e quedas",passagem:"Passagens",raspagem:"Raspagens",controle:"Controles",fuga:"Fugas",recuperacao:"Recuperações",finalizacao:"Finalizações",outro:"Outras"};
+const DIAS_ABR=["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"];
 
 /* ---------- datas ---------- */
 const pad=n=>String(n).padStart(2,"0");
@@ -157,6 +194,7 @@ const remoto={
     return {tecnicas:k.data,turmas:t.data,aulas:a.data.map(({tatame_aula_blocos:b,...r})=>({...r,blocos:(b||[]).sort((x,y)=>x.ordem-y.ordem)}))};
   },
   async save(tab,row){const {data,error}=await sb.from(tab).upsert(row).select().single();if(error) throw nomeRepetido(error);return data},
+  async saveMany(tab,rows){const {error}=await sb.from(tab).insert(rows);if(error) throw nomeRepetido(error)},
   async del(tab,id){const {error}=await sb.from(tab).delete().eq("id",id);if(error) throw error},
   async setBlocos(aulaId,rows,antigos){
     if(rows.length){const {error}=await sb.from(T.blo).insert(rows.map(r=>({...r,aula_id:aulaId})));if(error) throw error}
@@ -171,6 +209,7 @@ function memoria(){
       const dup=db[tab].find(r=>r.nome&&r.nome===row.nome&&r.id!==row.id);if(dup) throw new Error("já existe um item com esse nome");
       const i=db[tab].findIndex(r=>r.id===row.id);const novo={id:crypto.randomUUID(),...(i>=0?db[tab][i]:{}),...row};
       if(i>=0) db[tab][i]=novo; else db[tab].push(novo);return novo},
+    async saveMany(tab,rows){for(const r of rows) await this.save(tab,r)},
     async del(tab,id){db[tab]=db[tab].filter(r=>r.id!==id);if(tab===T.aul) db[T.blo]=db[T.blo].filter(b=>b.aula_id!==id);
       if(tab===T.tur) db[T.aul].forEach(a=>{if(a.turma_id===id) a.turma_id=null})},
     async setBlocos(aulaId,rows,antigos){db[T.blo]=db[T.blo].filter(b=>!antigos.includes(b.id)).concat(rows.map(r=>({...r,id:crypto.randomUUID(),aula_id:aulaId})))},
@@ -190,7 +229,7 @@ const temaAtual=()=>{try{return localStorage.getItem("plan.tema")||"auto"}catch{
 matchMedia("(prefers-color-scheme:dark)").addEventListener("change",()=>aplicaTema(temaAtual()));
 
 /* ================= ESTADO ================= */
-const S={mode:"loading",user:null,demo:false,tecnicas:[],turmas:[],aulas:[],tab:"semana",semana:monday(new Date()),
+const S={mode:"loading",user:null,demo:false,tecnicas:[],turmas:[],aulas:[],tab:"semana",semana:monday(new Date()),dia:iso(new Date()),
   q:"",filtro:"todas",edit:null,email:"",code:"",sent:false,busy:false,msg:"",toast:null};
 async function refresh(){const d=await store.load();S.tecnicas=d.tecnicas;S.turmas=d.turmas;S.aulas=d.aulas}
 
@@ -211,7 +250,9 @@ const Plano={
       .map(x=>({...x,txt:x.ultima?(Plano.semanasDesde(x.ultima)<1?"nesta semana":`há ${Plano.semanasDesde(x.ultima)} sem.`):"nunca ensinada"}));
   },
   modelo(dur=60){const base=MODELO.reduce((s,m)=>s+m[1],0);return MODELO.map(([tipo,m])=>({tipo,duracao_min:Math.max(1,Math.round(m*dur/base)),tecnica_ids:[],nota:""}))},
-  nova(dia){return {data:dia||hoje(),tema:"",turma_id:S.turmas[0]?.id||null,ciclo:"",duracao_min:60,status:"planejada",notas:"",blocos:Plano.modelo(60)}},
+  idx:d=>(parse(d).getDay()+6)%7,
+  slots(dia){return S.turmas.filter(t=>(t.dias_semana||[]).includes(Plano.idx(dia))&&!S.aulas.some(a=>a.data===dia&&a.turma_id===t.id))},
+  nova(dia,turma){return {data:dia||hoje(),tema:"",turma_id:turma!==undefined?turma:(S.turmas[0]?.id||null),ciclo:"",duracao_min:60,status:"planejada",notas:"",blocos:Plano.modelo(60)}},
   duplicar(a,data){const {id,criado_em,user_id,...r}=a;return {...r,data,status:"planejada",blocos:a.blocos.map(({id,aula_id,user_id,...b})=>b)}}
 };
 async function salvarAula(a){
@@ -255,18 +296,24 @@ function cartaoAula(a){
     ${faixaBlocos(a)}
     ${n?`<div class="chips">${[...new Set(a.blocos.flatMap(b=>b.tecnica_ids||[]))].slice(0,4).map(id=>`<span class="chip">${esc(nomeTec(id))}</span>`).join("")}${n>4?`<span class="chip">+${n-4}</span>`:""}</div>`:""}</button>`;
 }
+const turmaResumo=t=>(t.dias_semana?.length?[t.dias_semana.map(i=>DIAS_ABR[i]).join(", "),t.horario].filter(Boolean).join(" · "):t.dias)||"";
 function telaSemana(){
   const ini=S.semana,fim=addDays(ini,6),h=hoje();
-  const dias=DIAS.map((nome,i)=>{const d=iso(addDays(ini,i)),as=Plano.aulasDe(d);
-    return `<section class="day ${d===h?"hoje":""}"><h3>${d===h?'<span class="dot"></span>':""}${nome} <span class="dm">${dm(d)}</span>
-      <button class="add" data-act="nova" data-dia="${d}" aria-label="Nova aula em ${nome}">${ic("plus")}</button></h3>
-      ${as.map(cartaoAula).join("")||`<p class="sub" style="margin-top:6px">Sem aula.</p>`}</section>`}).join("");
-  const sug=Plano.sugestoes(),total=S.aulas.filter(a=>a.data>=iso(ini)&&a.data<=iso(fim)).length;
+  if(S.dia<iso(ini)||S.dia>iso(fim)) S.dia=iso(ini);
+  const tira=DIAS_ABR.map((nome,i)=>{const d=iso(addDays(ini,i)),n=Plano.aulasDe(d).length,sl=Plano.slots(d).length;
+    return `<button class="dd ${d===h?"hoje":""}" data-act="dia" data-d="${d}" aria-pressed="${d===S.dia}" aria-label="${DIAS[i]}, ${dm(d)}, ${n} ${n===1?"aula":"aulas"}"><small>${nome}</small><b class="num">${parse(d).getDate()}</b>
+      <span class="pts">${"<i></i>".repeat(Math.min(n,3))}${"<i class=\"vz\"></i>".repeat(Math.min(sl,Math.max(0,3-n)))}</span></button>`}).join("");
+  const as=Plano.aulasDe(S.dia),sl=Plano.slots(S.dia),total=S.aulas.filter(a=>a.data>=iso(ini)&&a.data<=iso(fim)).length;
+  const sug=Plano.sugestoes();
   return `${topo("Semana",`${dm(iso(ini))} a ${dm(iso(fim))} · ${total} ${total===1?"aula":"aulas"}`)}
-  <div class="row" style="margin-top:14px"><button class="btn sm" data-act="sem" data-n="-1" aria-label="Semana anterior">‹</button><button class="btn sm" data-act="sem" data-n="0">Hoje</button><button class="btn sm" data-act="sem" data-n="1" aria-label="Próxima semana">›</button><span class="sp"></span><button class="btn acc sm" style="white-space:nowrap" data-act="nova">+ Nova aula</button></div>
-  ${S.tecnicas.length?`<div class="card"><div class="lbl">Para revisar</div><p class="sub" style="margin:4px 0 6px">Técnicas que você ensina há mais tempo ou nunca ensinou.</p>${sug.map(s=>`<div class="sug"><b style="font-weight:650">${esc(s.t.nome)}</b><span>${s.txt}</span></div>`).join("")}</div>`:
-  `<div class="card empty">Sua biblioteca está vazia. Abra <b>Biblioteca</b> para cadastrar as técnicas que você ensina.</div>`}
-  ${dias}`;
+  <div class="row" style="margin-top:14px"><button class="btn sm" data-act="sem" data-n="-1" aria-label="Semana anterior">‹</button><button class="btn sm" data-act="sem" data-n="0">Hoje</button><button class="btn sm" data-act="sem" data-n="1" aria-label="Próxima semana">›</button><span class="sp"></span><button class="btn acc sm" style="white-space:nowrap" data-act="nova" data-dia="${S.dia}">+ Nova aula</button></div>
+  <div class="dias" role="group" aria-label="Dias da semana">${tira}</div>
+  <section class="day ${S.dia===h?"hoje":""}" style="margin-top:20px"><h3>${S.dia===h?'<span class="dot"></span>':""}${DIAS[Plano.idx(S.dia)]} <span class="dm">${dm(S.dia)}</span></h3>
+    ${as.map(cartaoAula).join("")}
+    ${sl.map(t=>`<button class="slot" data-act="slot" data-dia="${S.dia}" data-turma="${t.id}"><b>${esc(t.nome)}</b><small>${esc([t.horario,"Turma sem aula planejada"].filter(Boolean).join(" · "))}</small><span>Planejar aula</span></button>`).join("")}
+    ${!as.length&&!sl.length?`<div class="empty" style="padding:26px 10px">Nenhuma aula neste dia.<br>Toque em <b>+ Nova aula</b> para planejar.</div>`:""}</section>
+  ${S.tecnicas.length?`<div class="card"><div class="lbl">Para revisar</div><p class="sub" style="margin:4px 0 6px">Técnicas que você ensina há mais tempo ou nunca ensinou.</p>${sug.map(x=>`<div class="sug"><b style="font-weight:650">${esc(x.t.nome)}</b><span>${x.txt}</span></div>`).join("")}</div>`:
+  `<div class="card empty">Sua biblioteca está vazia. Abra <b>Biblioteca</b> para escolher técnicas do catálogo.</div>`}`;
 }
 
 function telaAula(){
@@ -299,11 +346,11 @@ function telaBiblioteca(){
   const q=norm(S.q),f=S.filtro;
   const lista=S.tecnicas.filter(t=>(f==="todas"||t.tipo===f)&&(!q||norm(t.nome+" "+(t.de_posicao||"")).includes(q)));
   const tipos=[...new Set(S.tecnicas.map(t=>t.tipo))];
-  return `${topo("Biblioteca",`${S.tecnicas.length} ${S.tecnicas.length===1?"técnica":"técnicas"}`,`<button class="btn acc sm" data-act="tnova">+ Técnica</button>`)}
+  return `${topo("Biblioteca",`${S.tecnicas.length} ${S.tecnicas.length===1?"técnica":"técnicas"}`,`<span class="row"><button class="btn sm" data-act="catalogo">Catálogo</button><button class="btn acc sm" data-act="tnova">+ Técnica</button></span>`)}
   <input class="field" type="search" data-in="q" value="${esc(S.q)}" placeholder="Buscar técnica" aria-label="Buscar técnica" style="margin-top:14px">
   <div class="filters">${["todas",...tipos].map(k=>`<button class="chip ${f===k?"on":""}" data-act="filtro" data-k="${k}">${k==="todas"?"Todas":TEC_TIPOS[k]||k}</button>`).join("")}</div>
   <div class="card" style="padding:4px 16px" id="lista-tec">${listaTec(lista)}</div>
-  ${S.tecnicas.length?"":`<button class="btn full" style="margin-top:12px" data-act="basicas">Adicionar 12 técnicas básicas</button>`}`;
+  ${S.tecnicas.length?"":`<button class="btn acc full" style="margin-top:12px" data-act="catalogo">Escolher técnicas do catálogo</button>`}`;
 }
 function listaTec(lista){
   if(!lista.length) return `<div class="empty">Nenhuma técnica por aqui.</div>`;
@@ -313,7 +360,7 @@ function listaTec(lista){
 
 function telaTurmas(){
   return `${topo("Turmas","Agrupe suas aulas por turma.",`<button class="btn acc sm" data-act="turnova">+ Turma</button>`)}
-  <div class="card" style="padding:4px 16px">${S.turmas.length?S.turmas.map(t=>`<button class="tec" data-act="turedit" data-id="${t.id}"><b>${esc(t.nome)}</b><small>${[NIVEIS[t.nivel],t.dias].filter(Boolean).map(esc).join(" · ")}</small></button>`).join(""):`<div class="empty">Nenhuma turma ainda. Você pode planejar aulas sem turma.</div>`}</div>
+  <div class="card" style="padding:4px 16px">${S.turmas.length?S.turmas.map(t=>`<button class="tec" data-act="turedit" data-id="${t.id}"><b>${esc(t.nome)}</b><small>${[NIVEIS[t.nivel],turmaResumo(t)].filter(Boolean).map(esc).join(" · ")}</small></button>`).join(""):`<div class="empty">Nenhuma turma ainda. Você pode planejar aulas sem turma.</div>`}</div>
   <div class="card"><div class="lbl">Aparência</div><div class="seg" role="group" aria-label="Tema">${Object.entries(TEMAS).map(([k,v])=>`<button data-act="tema" data-k="${k}" aria-pressed="${temaAtual()===k}">${v}</button>`).join("")}</div></div>
   <div class="card"><div class="lbl">Conta</div><p class="sub" style="margin:4px 0 12px">${S.demo?"Modo demonstração: nada é salvo.":esc(S.user?.email||"")}</p><button class="btn full" data-act="sair">${S.demo?"Sair da demonstração":"Sair da conta"}</button></div>`;
 }
@@ -334,16 +381,17 @@ function render(){
 let tt;function toast(t,bad){S.toast={t,bad};render();clearTimeout(tt);tt=setTimeout(()=>{S.toast=null;render()},bad?5000:2800)}
 
 /* ================= DIÁLOGOS ================= */
+const DLGS=[];
 function dialogo(html,wire,{alerta=false}={}){
   return new Promise(res=>{
     const back=document.createElement("div");back.className="back"+(alerta?" alerta":"");back.innerHTML=`<div class="dlg" role="${alerta?"alertdialog":"dialog"}" aria-modal="true">${html}</div>`;
     const prev=document.activeElement;let feito=false;
-    const close=v=>{if(feito) return;feito=true;back.classList.add("out");setTimeout(()=>back.remove(),170);prev?.focus?.();res(v)};
+    const close=v=>{if(feito) return;feito=true;DLGS.splice(DLGS.indexOf(close),1);back.classList.add("out");setTimeout(()=>back.remove(),170);prev?.focus?.();res(v)};
     back.addEventListener("click",e=>{if(e.target===back) return close(null);const b=e.target.closest("[data-dv]");if(b) close(b.dataset.dv==="__no"?null:{v:b.dataset.dv,el:back})});
     back.addEventListener("keydown",e=>{if(e.key==="Escape") close(null);
       if(e.key==="Tab"){const fs=[...back.querySelectorAll("button,input,select,textarea")].filter(x=>!x.disabled);if(!fs.length) return;const i=fs.indexOf(document.activeElement);
         if(e.shiftKey&&i<=0){e.preventDefault();fs.at(-1).focus()}else if(!e.shiftKey&&i===fs.length-1){e.preventDefault();fs[0].focus()}}});
-    document.body.appendChild(back);wire?.(back,close);(back.querySelector("[data-focus]")||back.querySelector("button"))?.focus();
+    DLGS.push(close);document.body.appendChild(back);wire?.(back,close);(back.querySelector("[data-focus]")||back.querySelector("button"))?.focus();
   });
 }
 /* alerta centralizado, como o do sistema: título, frase curta e dois botões lado a lado */
@@ -365,16 +413,37 @@ async function formTecnica(t){
   return {...(novo?{}:{id:t.id}),nome:q("#f-nome"),tipo:q("#f-tipo"),de_posicao:q("#f-pos")||null,nota:q("#f-nota")||null};
 }
 async function formTurma(t){
-  const novo=!t;t=t||{nome:"",nivel:"todos",dias:""};
+  const novo=!t;t=t||{nome:"",nivel:"todos",dias_semana:[],horario:""};
+  const dias=t.dias_semana||[];
   const r=await dialogo(`<h2>${novo?"Nova turma":"Editar turma"}</h2>
     <label>Nome<input class="field" id="f-nome" value="${esc(t.nome)}" data-focus placeholder="Ex.: Iniciantes noite"></label>
     <label>Nível<select class="field" id="f-nivel">${Object.entries(NIVEIS).map(([k,v])=>`<option value="${k}" ${k===t.nivel?"selected":""}>${v}</option>`).join("")}</select></label>
-    <label>Dias e horários<input class="field" id="f-dias" value="${esc(t.dias)}" placeholder="Ex.: seg e qua, 19h"></label>
-    ${rodape(!novo)}`);
+    <label>Dias de aula</label><div class="tog" role="group" aria-label="Dias de aula">${DIAS_ABR.map((n,i)=>`<button type="button" data-dia="${i}" aria-pressed="${dias.includes(i)}" aria-label="${DIAS[i]}">${n[0]}${n[1]}</button>`).join("")}</div>
+    <label>Horário<input class="field" type="time" id="f-hora" value="${esc(t.horario)}"></label>
+    ${rodape(!novo)}`,(back)=>back.addEventListener("click",e=>{const b=e.target.closest(".tog button");if(b) b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true")}));
   if(!r) return null;
   if(r.v==="del") return {del:true};
-  const q=s=>r.el.querySelector(s).value.trim();
-  return {...(novo?{}:{id:t.id}),nome:q("#f-nome"),nivel:q("#f-nivel"),dias:q("#f-dias")||null};
+  const q=x=>r.el.querySelector(x).value.trim();
+  return {...(novo?{}:{id:t.id}),nome:q("#f-nome"),nivel:q("#f-nivel"),dias_semana:[...r.el.querySelectorAll(".tog button[aria-pressed=true]")].map(x=>+x.dataset.dia),horario:q("#f-hora")||null};
+}
+/* catálogo: marca várias técnicas prontas e adiciona de uma vez */
+async function escolherCatalogo(){
+  const tem=new Set(S.tecnicas.map(t=>norm(t.nome))),marc=new Set();let busca="";
+  const r=await dialogo(`<h2>Catálogo de técnicas</h2><p class="sub">${CATALOGO.length} técnicas de jiu-jitsu. Marque as que você ensina.</p>
+    <input class="field" id="cq" type="search" placeholder="Buscar no catálogo" data-focus><div id="clista"></div>
+    <div class="stk"><button class="btn acc full" id="cadd" data-dv="ok" disabled>Adicionar</button></div>`,(back)=>{
+    const lista=back.querySelector("#clista"),btn=back.querySelector("#cadd");
+    const pinta=()=>{const q=norm(busca);let h="";
+      for(const tipo of Object.keys(TEC_PL)){const itens=CATALOGO.filter(c=>c[1]===tipo&&(!q||norm(c[0]+" "+c[2]).includes(q)));if(!itens.length) continue;
+        h+=`<div class="lbl" style="margin:18px 0 2px">${TEC_PL[tipo]}</div>`+itens.map(c=>{const ja=tem.has(norm(c[0]));
+          return `<button class="pk" data-c="${esc(c[0])}" aria-pressed="${marc.has(c[0])}" ${ja?"disabled":""}><span>${esc(c[0])}<small style="display:block;color:var(--ink3);font-weight:500;font-size:12.5px">${esc(c[2])}</small></span><span>${ja?"na biblioteca":marc.has(c[0])?"✓":""}</span></button>`}).join("")}
+      lista.innerHTML=h||`<p class="empty">Nada encontrado no catálogo.</p>`;
+      btn.disabled=!marc.size;btn.textContent=marc.size?`Adicionar ${marc.size} ${marc.size===1?"técnica":"técnicas"}`:"Adicionar"};
+    back.querySelector("#cq").addEventListener("input",e=>{busca=e.target.value;pinta()});
+    lista.addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(!b||b.disabled) return;const n=b.dataset.c;marc.has(n)?marc.delete(n):marc.add(n);
+      const y=back.querySelector(".dlg").scrollTop;pinta();back.querySelector(".dlg").scrollTop=y});
+    pinta()});
+  return r?CATALOGO.filter(c=>marc.has(c[0])):null;
 }
 /* seletor de técnicas: busca, marca várias e cria nome novo na hora */
 async function escolherTecnicas(sel){
@@ -401,21 +470,23 @@ async function guard(fn){try{await fn()}catch(e){toast(e.message||"Algo deu erra
 const acoes={
   tab(el){S.tab=el.dataset.k;render()},
   tema(el){aplicaTema(el.dataset.k);render()},
-  sem(el){const n=+el.dataset.n;S.semana=n===0?monday(new Date()):addDays(S.semana,7*n);render()},
+  sem(el){const n=+el.dataset.n;if(n===0){S.semana=monday(new Date());S.dia=hoje()}else{S.semana=addDays(S.semana,7*n);S.dia=iso(addDays(parse(S.dia),7*n))}render()},
+  dia(el){S.dia=el.dataset.d;render()},
+  slot(el){S.edit={aula:Plano.nova(el.dataset.dia,el.dataset.turma)};render()},
   nova(el){S.edit={aula:Plano.nova(el.dataset.dia)};render()},
   abrir(el){const a=S.aulas.find(x=>x.id===el.dataset.id);S.edit={aula:structuredClone(a)};render()},
-  fechar(){S.edit=null;render()},
-  dup(){const a=Plano.duplicar(S.edit.aula,iso(addDays(parse(S.edit.aula.data),7)));S.edit={aula:a};toast("Cópia para a semana seguinte. Ajuste e salve.")},
-  bnovo(){S.edit.aula.blocos.push({tipo:"tecnica",duracao_min:10,tecnica_ids:[],nota:""});render()},
-  brem(el){S.edit.aula.blocos.splice(+el.dataset.i,1);render()},
-  tirar(el){const b=S.edit.aula.blocos[+el.dataset.i];b.tecnica_ids=b.tecnica_ids.filter(x=>x!==el.dataset.t);render()},
-  async tecs(el){const b=S.edit.aula.blocos[+el.dataset.i];const r=await escolherTecnicas(b.tecnica_ids||[]);if(r) b.tecnica_ids=r;render()},
+  fechar:()=>voltar(),
+  dup(){const a=Plano.duplicar(S.edit.aula,iso(addDays(parse(S.edit.aula.data),7)));S.edit={aula:a,sujo:true};toast("Cópia para a semana seguinte. Ajuste e salve.")},
+  bnovo(){S.edit.sujo=true;S.edit.aula.blocos.push({tipo:"tecnica",duracao_min:10,tecnica_ids:[],nota:""});render()},
+  brem(el){S.edit.sujo=true;S.edit.aula.blocos.splice(+el.dataset.i,1);render()},
+  tirar(el){S.edit.sujo=true;const b=S.edit.aula.blocos[+el.dataset.i];b.tecnica_ids=b.tecnica_ids.filter(x=>x!==el.dataset.t);render()},
+  async tecs(el){const b=S.edit.aula.blocos[+el.dataset.i];const r=await escolherTecnicas(b.tecnica_ids||[]);if(r){b.tecnica_ids=r;S.edit.sujo=true}render()},
   salvar:()=>guard(async()=>{
     const e=S.edit,a=e.aula;e.err="";
     if(!a.tema.trim()){e.err="Dê um tema para a aula.";return render()}
     if(!a.blocos.length){e.err="Adicione ao menos um bloco.";return render()}
     e.busy=true;render();
-    try{a.tema=a.tema.trim();a.duracao_min=+a.duracao_min;if(!S.demo) a.user_id=S.user.id;await salvarAula(a);S.edit=null;S.semana=monday(parse(a.data));S.tab="semana";toast("Aula salva")}
+    try{a.tema=a.tema.trim();a.duracao_min=+a.duracao_min;if(!S.demo) a.user_id=S.user.id;await salvarAula(a);S.edit=null;S.semana=monday(parse(a.data));S.dia=a.data;S.tab="semana";toast("Aula salva")}
     catch(err){e.busy=false;e.err=err.message;render()}
   }),
   excluir:()=>guard(async()=>{if(!await confirmar("Excluir esta aula?","Isso não pode ser desfeito.","Excluir",true)) return;await store.del(T.aul,S.edit.aula.id);await refresh();S.edit=null;toast("Aula excluída")}),
@@ -423,7 +494,8 @@ const acoes={
   tedit:el=>guard(async()=>{const t=S.tecnicas.find(x=>x.id===el.dataset.id);const r=await formTecnica(t);if(!r) return;
     if(r.del){if(!await confirmar(`Excluir “${t.nome}”?`,"Ela some também dos blocos das aulas.","Excluir",true)) return;await store.del(T.tec,t.id);await refresh();return toast("Técnica excluída")}
     if(!r.nome) return toast("Dê um nome à técnica",true);await store.save(T.tec,r);await refresh();toast("Técnica salva")}),
-  basicas:()=>guard(async()=>{for(const [nome,tipo] of BASICAS) await store.save(T.tec,{nome,tipo,...(S.demo?{}:{user_id:S.user.id})});await refresh();toast("Técnicas adicionadas")}),
+  catalogo:()=>guard(async()=>{const r=await escolherCatalogo();if(!r||!r.length) return;
+    await store.saveMany(T.tec,r.map(([nome,tipo,de_posicao])=>({nome,tipo,de_posicao,...(S.demo?{}:{user_id:S.user.id})})));await refresh();toast(`${r.length} ${r.length===1?"técnica adicionada":"técnicas adicionadas"}`)}),
   filtro(el){S.filtro=el.dataset.k;render()},
   turnova:()=>guard(async()=>{const r=await formTurma();if(!r) return;if(!r.nome) return toast("Dê um nome à turma",true);await store.save(T.tur,{...r,...(S.demo?{}:{user_id:S.user.id})});await refresh();toast("Turma salva")}),
   turedit:el=>guard(async()=>{const t=S.turmas.find(x=>x.id===el.dataset.id);const r=await formTurma(t);if(!r) return;
@@ -441,8 +513,8 @@ const acoes={
     await entrar(data.user)}),
   outro(){S.sent=false;S.code="";S.msg="";render()},
   demo:()=>guard(async()=>{store=memoria();S.demo=true;S.user={id:"demo"};
-    const t=await Promise.all(BASICAS.slice(0,8).map(([nome,tipo])=>store.save(T.tec,{nome,tipo})));
-    const turma=await store.save(T.tur,{nome:"Iniciantes noite",nivel:"iniciante",dias:"seg e qua, 19h"});
+    const t=await Promise.all(CATALOGO.slice(0,8).map(([nome,tipo,de_posicao])=>store.save(T.tec,{nome,tipo,de_posicao})));
+    const turma=await store.save(T.tur,{nome:"Iniciantes noite",nivel:"iniciante",dias_semana:[0,2,4],horario:"19:00"});
     const seg=iso(monday(new Date()));
     const a=await store.save(T.aul,{data:seg,tema:"Passagem de guarda fechada",turma_id:turma.id,ciclo:"Mês da guarda",duracao_min:60,status:"dada"});
     await store.setBlocos(a.id,Plano.modelo(60).map((b,i)=>({...b,ordem:i,tecnica_ids:b.tipo==="tecnica"?[t[0].id,t[4].id]:[]})),[]);
@@ -455,12 +527,40 @@ app.addEventListener("input",e=>{
   if(t.dataset.in==="email") S.email=t.value;
   else if(t.dataset.in==="code") S.code=t.value;
   else if(t.dataset.in==="q"){S.q=t.value;const q=norm(S.q);document.getElementById("lista-tec").innerHTML=listaTec(S.tecnicas.filter(x=>(S.filtro==="todas"||x.tipo===S.filtro)&&(!q||norm(x.nome+" "+(x.de_posicao||"")).includes(q))))}
-  else if(t.dataset.f&&S.edit){S.edit.aula[t.dataset.f]=t.value;pintaSoma()}
-  else if(t.dataset.b&&S.edit){const [i,k]=t.dataset.b.split(":");S.edit.aula.blocos[+i][k]=t.value;if(k==="tipo"){t.closest(".bloco").style.setProperty("--c",`var(--b-${t.value})`)}pintaSoma()}
+  else if(t.dataset.f&&S.edit){S.edit.sujo=true;S.edit.aula[t.dataset.f]=t.value;pintaSoma()}
+  else if(t.dataset.b&&S.edit){const [i,k]=t.dataset.b.split(":");S.edit.sujo=true;S.edit.aula.blocos[+i][k]=t.value;if(k==="tipo"){t.closest(".bloco").style.setProperty("--c",`var(--b-${t.value})`)}pintaSoma()}
 });
 app.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.dataset.in==="email") acoes.login();if(e.key==="Enter"&&e.target.dataset.in==="code") acoes.verify()});
 function pintaSoma(){const el=document.getElementById("soma");if(!el||!S.edit) return;const a=S.edit.aula,s=Plano.soma(a),d=+a.duracao_min,bad=s!==d;
   document.getElementById("faixa").innerHTML=faixaBlocos(a,true);document.getElementById("legenda").outerHTML=legenda(a);el.className="soma"+(bad?" bad":"");el.textContent=`${s} de ${d} min${bad?(s>d?` · passou ${s-d} min`:` · faltam ${d-s} min`):" · fechou"}`}
+
+/* ================= BOTÃO VOLTAR =================
+   Fecha primeiro o pop-up aberto, depois a aula em edição (pergunta se há mudanças), depois volta à Semana.
+   Devolve true quando tratou o toque; false quando o app já está na tela inicial. */
+async function voltar(){
+  if(DLGS.length){DLGS.at(-1)(null);return true}
+  if(S.edit){
+    if(S.edit.sujo&&!await confirmar("Descartar alterações?","As mudanças desta aula ainda não foram salvas.","Descartar",true)) return true;
+    S.edit=null;render();return true}
+  if(S.mode==="login"&&S.sent){acoes.outro();return true}
+  if(S.mode==="app"&&S.tab!=="semana"){S.tab="semana";render();return true}
+  if(S.mode==="app"&&S.dia!==hoje()&&S.tab==="semana"){S.semana=monday(new Date());S.dia=hoje();render();return true}
+  return false;
+}
+const CapApp=window.Capacitor?.Plugins?.App;
+if(CapApp?.addListener){let ultimo=0;CapApp.addListener("backButton",async()=>{
+  if(await voltar()) return;
+  if(Date.now()-ultimo<2000) return CapApp.exitApp();
+  ultimo=Date.now();toast("Toque em voltar de novo para sair")})}
+else{ // navegador: uma entrada extra no histórico segura o botão voltar
+  history.replaceState({g:0},"");history.pushState({g:1},"");
+  addEventListener("popstate",async()=>{history.pushState({g:1},"");if(!await voltar()) history.go(-2)})}
+/* deslizar para os lados troca de dia na Semana */
+let tx=0,ty=0;
+app.addEventListener("touchstart",e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+app.addEventListener("touchend",e=>{if(S.mode!=="app"||S.tab!=="semana"||S.edit||DLGS.length) return;
+  const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)<70||Math.abs(dy)>45||e.target.closest(".filters,textarea,input")) return;
+  S.dia=iso(addDays(parse(S.dia),dx<0?1:-1));S.semana=monday(parse(S.dia));render()},{passive:true});
 
 async function entrar(user){
   if(S.user?.id===user.id&&S.mode==="app") return;
