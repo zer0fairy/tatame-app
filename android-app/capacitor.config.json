@@ -1,6 +1,6 @@
 {
   "appId": "app.grau.diario",
-  "appName": "Tatame",
+  "appName": "Tatame Plan",
   "webDir": "www",
-  "android": { "backgroundColor": "#2BC48F" }
+  "android": { "backgroundColor": "#0C0F14" }
 }

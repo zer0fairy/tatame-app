@@ -1,14 +1,13 @@
 {
   "name": "tatame-android",
   "private": true,
-  "description": "Tatame empacotado como app Android (Capacitor). O app em si é o index.html da raiz.",
+  "description": "Tatame Plan empacotado como app Android (Capacitor). O app em si é o index.html da raiz.",
   "scripts": {
     "copy": "node -e \"require('fs').copyFileSync('../index.html','www/index.html')\"",
     "sync": "npm run copy && npx cap sync android",
     "apk": "npm run sync && cd android && ./gradlew assembleDebug"
   },
   "dependencies": {
-    "@capacitor-community/speech-recognition": "^9.0.0",
     "@capacitor/android": "^9.2.0",
     "@capacitor/app": "^9.0.2",
     "@capacitor/core": "^9.2.0"
